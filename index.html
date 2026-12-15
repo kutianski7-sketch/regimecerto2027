@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regime Certo 2027</title>
+<meta name="claude:search" content="Diagnóstico rápido de enquadramento tributário para empresas brasileiras na transição da reforma tributária de 2027. O empresário responde a perguntas curtas sobre faturamento, folha, atividade, compras e clientes, sem informar o nome da empresa, e recebe a comparação estimada entre MEI, Simples Nacional, Simples híbrido, Lucro Presumido e Lucro Real, com prazos e ações. Faixa vermelha com o questionário em destaque, calendário de prazos e ranking em barras.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0A1A3A;--navy2:#0D2148;--deep:#06122B;--gold:#D8B978;--gold2:#EBD5A3;--goldS:#9A7B3C;--bg:#fff;--bg2:#F6F4EE;--ink:#0A1A3A;--mut:#4B5675;--line:#E4DED0;--card:#fff;--red:#c4362d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;letter-spacing:-.005em;overflow-x:clip}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+h3{font-weight:800;line-height:1.25;margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.scroll{overflow-x:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid transparent;background:var(--gold);color:var(--navy);font-weight:800;letter-spacing:.01em;box-shadow:inset 0 -2px 0 #0002;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;border-color:var(--gold);color:inherit;box-shadow:none}.btn.ghost:hover{background:#D8B9781f}
+.btn[disabled]{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(--line),0 3px 0 -1px var(--gold)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px}
+.lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font:700 22px 'Playfair Display',serif;line-height:1.1}
+.lg small{display:block;font:700 10.5px 'DM Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#6B7491}
+.hd nav{display:flex;gap:6px;align-items:center}
+.hd nav a:not(.btn){color:var(--navy);text-decoration:none;font-weight:600;font-size:15px;padding:10px 10px;border-bottom:2px solid transparent}
+.hd nav a:not(.btn):hover{border-bottom-color:var(--gold)}
+.hd .btn{min-height:44px;padding:0 18px;font-size:15px;margin-left:6px}
+.hd .btn{white-space:nowrap}.hd .y{display:none}
+@media(max-width:760px){.hd nav a.x,.hd .btn .x{display:none}.hd .y{display:inline}.lg small{display:none}}
+</style>
+<header class="hd"><div class="w">
+  <a class="lg" href="#topo"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" fill="#0A1A3A" stroke="#D8B978" stroke-width="2"/><path d="M10 27h18M12 27V17M19 27V12M26 27V20" stroke="#D8B978" stroke-width="3"/><path d="M9 13l6 3 6-6 8 3" stroke="#fff" stroke-width="2" fill="none"/></svg><span>Regime Certo<small>Diagnóstico tributário 2027</small></span></a>
+  <nav><a class="x" href="#prazos">Prazos</a><a class="x" href="#muda">O que muda</a><a class="x" href="#como">Como funciona</a><a class="x" href="#metodo">Metodologia</a><a class="btn" href="#quiz"><span class="x">Fazer diagnóstico</span><span class="y">Começar</span></a></nav>
+</div></header>
+
+<style>
+.hero{color:#eaf0f8;background:radial-gradient(900px 500px at 85% 10%,#D8B9782b,transparent 60%),repeating-linear-gradient(135deg,#ffffff06 0 1px,transparent 1px 22px),linear-gradient(160deg,#0A1A3A,#0D2148);border-bottom:4px solid var(--gold);padding-block:clamp(36px,5vw,80px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:980px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(36px,5.2vw,58px);color:#fff}
+.hero .sub{font-size:18px;color:#D9DFEC;max-width:48ch;margin:18px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.ctas .ghost{color:#fff}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kp div{border-left:2px solid var(--gold);padding:6px 16px}
+.kp b{display:block;font:700 clamp(26px,3vw,38px)/1 'Playfair Display',serif;color:#fff}
+.kp span{display:block;font-size:13.5px;color:#a9b8cc;margin-top:6px;line-height:1.3}
+@media(max-width:980px){.hero .kp{order:3}}
+.quiz{background:var(--card);color:var(--ink);border-top:3px solid var(--gold);border-radius:3px;box-shadow:0 30px 60px -24px #000c,0 0 0 8px #D8B97814}
+.qtop{display:flex;justify-content:space-between;align-items:center;padding:18px 24px 0;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--goldS)}
+.qtop span+span{color:#6B7491}
+.seg{display:flex;gap:4px;padding:10px 24px 0}.seg i{flex:1;height:4px;background:var(--line)}.seg i.on{background:var(--gold)}
+.qb{padding:20px 24px 24px}
+.qb h2{font-size:clamp(23px,2.6vw,30px);margin-bottom:8px}
+.qh{color:var(--mut);margin:0 0 18px;font-size:15px;line-height:1.45}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:52vh;overflow:auto;padding:2px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:var(--card);cursor:pointer;font-weight:700;line-height:1.25;transition:border-color .15s,box-shadow .15s}
+.opt:hover{border-color:var(--gold)}
+.opt::before{content:"";flex:none;width:20px;height:20px;border:2px solid #9aa3b8;border-radius:50%}
+.opt.m::before{border-radius:3px}
+.opt small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold);background:#FBF7EC}
+.opt[aria-pressed=true]::before{border-color:var(--navy);background:var(--navy);box-shadow:inset 0 0 0 3px #FBF7EC}
+.num{display:flex;align-items:center;border:1px solid var(--navy);border-radius:3px;font-size:26px;font-weight:800}
+.num span{padding:0 6px 0 16px;color:var(--mut)}
+.num input{flex:1;border:0;background:none;padding:14px 16px 14px 4px;font-size:26px;font-weight:800;outline:none;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;font-size:14px;font-weight:700;color:var(--navy)}
+.chips button:hover{border-color:var(--gold)}
+.rv{font:700 54px/1 'Playfair Display',serif;color:var(--navy)}
+.rng{width:100%;accent-color:var(--gold);height:44px;margin-top:8px}
+.rl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.nav .btn.ghost{color:var(--navy)}
+#bk{background:transparent;border-color:var(--gold);color:var(--navy);box-shadow:none}
+.err{color:var(--red);font-weight:700;min-height:1.3em;margin:8px 0 0;font-size:15px}
+.done{text-align:center;padding:16px 0}
+.done b{display:block;font:700 46px/1 'Playfair Display',serif;color:var(--navy)}
+.priv{font-size:13px;color:var(--mut);padding:0 24px 18px;margin:0}
+</style>
+<section class="hero" id="topo"><div class="w">
+  <div>
+    <span class="badge">Reforma tributária · Transição 2027</span>
+    <h1>Descubra qual regime tributário custa menos para a sua empresa em 2027.</h1>
+    <p class="sub">PIS e Cofins acabam em 1º de janeiro e entra a CBS, com crédito sobre compras. A conta entre Simples, Lucro Presumido e Lucro Real mudou. Informe o CNPJ, confirmamos os dados na Receita Federal e mostramos quanto cada regime custaria para o seu negócio.</p>
+    <div class="ctas"><a class="btn" href="#quiz">Fazer diagnóstico →</a><a class="btn ghost" href="#prazos">Ver prazos</a></div>
+    <div class="kp">
+      <div><b>10,5%</b><span>CBS + IBS sobre a venda em 2027</span></div>
+      <div><b>3 min</b><span>Até 17 perguntas curtas</span></div>
+      <div><b>CNPJ</b><span>Atividade e regime conferidos na Receita Federal</span></div>
+    </div>
+  </div>
+  <div class="quiz" id="quiz" aria-live="polite">
+    <div class="qtop"><span id="qn">Pergunta 1</span><span>Diagnóstico 2027</span></div>
+    <div class="seg" id="seg"></div>
+    <div class="qb" id="qbody"><p class="qh">Carregando perguntas…</p></div>
+    <p class="priv">O CNPJ é usado só para consultar dados públicos da Receita Federal. As demais respostas ficam no seu navegador.</p>
+  </div>
+</div></section>
+
+<style>
+.faixa{background:var(--gold);color:var(--navy);overflow:hidden;white-space:nowrap;border-bottom:1px solid #0A1A3A22}
+.faixa div{display:inline-flex;gap:38px;padding:13px 0;animation:faixa 38s linear infinite;font-weight:800;font-size:14.5px;letter-spacing:.06em;text-transform:uppercase}
+.faixa span::before{content:"◆";margin-right:38px;font-size:10px;vertical-align:2px}
+@keyframes faixa{to{transform:translateX(-50%)}}
+</style>
+<div class="faixa" aria-hidden="true"><div>
+<span>CBS de 10,5% fixada pelo Senado</span><span>Cancelamento do Simples híbrido até 20/12</span><span>PIS e Cofins extintos em 1º de janeiro</span><span>IBS em teste a 0,1%</span><span>Presumido e Real com a mesma CBS</span><span>Janela do Simples híbrido em março</span>
+<span>CBS de 10,5% fixada pelo Senado</span><span>Cancelamento do Simples híbrido até 20/12</span><span>PIS e Cofins extintos em 1º de janeiro</span><span>IBS em teste a 0,1%</span><span>Presumido e Real com a mesma CBS</span><span>Janela do Simples híbrido em março</span>
+</div></div>
+
+<style>
+main{counter-reset:sec}
+.sec{padding-block:clamp(40px,6vw,80px)}
+.sec.alt{background:var(--bg2)}
+.sec h2{font-size:clamp(30px,3.6vw,44px);max-width:22ch;margin-bottom:30px;counter-increment:sec}
+.sec h2::before{content:counter(sec,decimal-leading-zero);display:block;font:800 13px 'DM Sans',sans-serif;letter-spacing:.2em;color:var(--gold);margin-bottom:10px}
+.sec h2::after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin-top:14px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tl div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:2px;padding:22px;box-shadow:0 14px 30px -24px #0A1A3A55}
+.tl .hot{background:var(--navy);color:#fff;border-color:var(--navy);border-top-color:var(--gold)}
+.tl small{font:800 12.5px 'DM Sans';letter-spacing:.1em;text-transform:uppercase;color:var(--goldS)}
+.tl .hot small{color:var(--gold2)}
+.tl b{display:block;font:700 clamp(24px,2.4vw,30px)/1.1 'Playfair Display',serif;margin:8px 0 0}
+.tl em{display:inline-block;font-style:normal;font-weight:800;font-size:13px;background:var(--gold);color:var(--navy);padding:3px 10px;border-radius:999px;margin-top:10px}
+.tl p{margin:10px 0 0;color:var(--mut);font-size:15px}
+.tl .hot p{color:#c7d3e3}
+@media(max-width:980px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="w sec" id="prazos">
+  <h2>As datas que decidem quanto você paga</h2>
+  <div class="tl">
+    <div class="hot"><small>Até</small><b>20 de dezembro</b><em id="cd">domingo</em><p>Último dia para cancelar a opção pelo Simples híbrido. Depois, só em março, e o cancelamento não pode ser desfeito.</p></div>
+    <div><small>A partir de</small><b>1º de janeiro</b><p>CBS começa a valer, IBS em teste a 0,1%, PIS e Cofins deixam de existir.</p></div>
+    <div><small>No</small><b>1º pagamento de 2027</b><p>É ele que fixa Lucro Presumido ou Lucro Real para o ano inteiro.</p></div>
+    <div><small>De 1º a 31 de</small><b>Março de 2027</b><p>Nova janela para entrar ou sair do Simples híbrido, com efeito em julho.</p></div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:2px;padding:24px;box-shadow:0 14px 30px -24px #0A1A3A55;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 20px 36px -24px #0A1A3A77}
+.card h3{font-size:20px;margin:16px 0 8px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.vs{display:flex;align-items:flex-end;gap:14px;height:150px}
+.vs div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.vs i{display:block;background:var(--line);transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both}
+.vs .r i{background:var(--navy);animation-delay:.25s}
+@keyframes grow{from{transform:scaleY(0)}}
+.vs b{display:block;font:700 26px/1 'Playfair Display',serif;margin-top:8px}
+.vs span{font-size:13px;color:var(--mut);line-height:1.3}
+.eq{height:150px;display:flex;align-items:center;gap:14px}
+.eq span{flex:1;background:var(--navy);color:#fff;padding:14px;text-align:center;font-weight:800;font-size:14px}
+.eq b{font:700 48px/1 'Playfair Display',serif;color:var(--gold)}
+</style>
+<section class="sec alt" id="muda"><div class="w">
+  <h2>O que muda em 2027 para a sua empresa</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="vs"><div><i style="height:22%"></i><b>3,65%</b><span>PIS/Cofins no Presumido, sem crédito</span></div><div class="r"><i style="height:62%"></i><b>10,5%</b><span>CBS + IBS, com crédito</span></div></div>
+      <h3>Prestador de serviço pode pagar mais</h3><p>Folha não gera crédito. Quem tem pouca compra de empresas sente a alta logo em janeiro.</p>
+    </div>
+    <div class="card">
+      <div class="eq"><span>Lucro Presumido</span><b>=</b><span>Lucro Real</span></div>
+      <h3>Presumido e Real pagam a mesma CBS</h3><p>A antiga vantagem do PIS/Cofins não cumulativo do Lucro Real some. A escolha passa a depender só do IRPJ e da CSLL, ou seja, da sua margem.</p>
+    </div>
+    <div class="card">
+      <div class="vs"><div><i style="height:16%"></i><b>~3%</b><span>crédito que o cliente leva do Simples</span></div><div class="r"><i style="height:62%"></i><b>10,5%</b><span>crédito no Simples híbrido</span></div></div>
+      <h3>Quem vende para empresas pode perder cliente</h3><p>Empresas vão preferir fornecedores que geram crédito cheio. O híbrido resolve, mas custa mais caro.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:980px){.split{grid-template-columns:minmax(0,1fr)}}
+.split ol{padding-left:22px;margin:0}.split li{margin:12px 0;color:var(--mut)}.split li b{color:var(--navy)}
+.term{background:var(--deep);color:#d7e3f2;border:1px solid #D8B97855;border-radius:4px;font:14px/1.7 'JetBrains Mono',monospace;overflow:hidden;box-shadow:0 30px 60px -30px #000c}
+.term .top{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid #1B2F5A;align-items:center}
+.term .top i{width:11px;height:11px;border-radius:50%;background:#3A4F78}.term .top em{margin-left:8px;font-style:normal;color:#8ea3c0;font-size:13px}
+.term .body{padding:16px 18px}
+.term .ln{opacity:0}.term.go .ln{animation:show .4s forwards}
+@keyframes show{to{opacity:1}}
+.tag{display:inline-block;min-width:110px;font-weight:600}.t-g{color:#EBD5A3}.t-b{color:#7cc4ff}.t-r{color:#ff7a6e}.t-y{color:#f2c14e}
+@media(max-width:600px){.term{font-size:12.5px}.tag{display:block;min-width:0}}
+@media (prefers-reduced-motion:reduce){.term .ln{opacity:1}}
+</style>
+<section class="w sec" id="como">
+  <h2>Como o diagnóstico chega ao resultado</h2>
+  <div class="split">
+    <ol>
+      <li><b>Você informa o CNPJ</b> e consultamos a base pública da Receita Federal: razão social, CNAE, situação cadastral e opção pelo Simples ou MEI.</li><li><b>Você responde</b> faturamento, folha, compras, exportação e clientes.</li>
+      <li><b>Calculamos cinco regimes</b> com as regras de 2027: MEI, Simples, Simples híbrido, Lucro Presumido e Lucro Real.</li>
+      <li><b>Descontamos os impedimentos</b> e mostramos o ranking, o crédito que seu cliente aproveita e o que fazer em cada data.</li>
+    </ol>
+    <div class="term" id="term"><div class="top"><i></i><i></i><i></i><em>diagnostico-2027 · exemplo ilustrativo</em></div><div class="body">
+      <div class="ln" style="animation-delay:.1s"><span class="tag t-b">receita fed.</span>CNAE 6201-5/01 · optante pelo Simples</div><div class="ln" style="animation-delay:.35s"><span class="tag t-b">entrada</span>faturamento R$ 1,2 mi/ano</div>
+      <div class="ln" style="animation-delay:.6s"><span class="tag t-b">fator R</span>20% → Anexo V</div>
+      <div class="ln" style="animation-delay:1.1s"><span class="tag t-y">simples</span>alíquota efetiva 19,1%</div>
+      <div class="ln" style="animation-delay:1.6s"><span class="tag t-y">cbs+ibs</span>débito 10,5% − crédito das compras</div>
+      <div class="ln" style="animation-delay:2.1s"><span class="tag t-r">presumido</span>IRPJ/CSLL sobre 32% presumidos</div>
+      <div class="ln" style="animation-delay:2.6s"><span class="tag t-r">prazo</span>híbrido pode ser cancelado até 20/12</div>
+      <div class="ln" style="animation-delay:3.2s"><span class="tag t-g">resultado</span>menor custo: Simples Nacional</div>
+    </div></div>
+  </div>
+</section>
+
+<style>
+#res{display:none;background:var(--bg2);padding-block:clamp(40px,6vw,80px)}
+.win{background:radial-gradient(700px 400px at 90% 0%,#D8B9782b,transparent 60%),linear-gradient(160deg,#0A1A3A,#0D2148);color:#fff;border-top:4px solid var(--gold);border-radius:3px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+@media(max-width:800px){.win{grid-template-columns:minmax(0,1fr)}}
+.win small{font:800 12.5px 'DM Sans';letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+.win h2{font-size:clamp(32px,4.4vw,50px);margin:8px 0 10px;color:#fff}
+.win p{margin:0;color:#c7d3e3;max-width:52ch}
+.win .eco{border-left:2px solid var(--gold);padding-left:18px}
+.win .eco small{text-transform:none;letter-spacing:0;font-weight:600;font-size:14px;color:#a9b8cc}
+.win .eco b{display:block;font:700 clamp(40px,6vw,64px)/1.05 'Playfair Display',serif;color:var(--gold);margin:4px 0}
+.rk{margin-top:28px;background:var(--card);border:1px solid var(--line);padding:6px 22px;border-radius:2px}
+.rr{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) minmax(0,9em);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rr:last-child{border-bottom:0}
+.rr b{font-size:17px}.rr b small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.bw{height:26px;background:var(--bg2);overflow:hidden}.bw i{display:block;height:100%;background:var(--navy);transform-origin:left;animation:bar 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes bar{from{transform:scaleX(0)}}
+.rr.best .bw i{background:var(--gold)}.rr.best b{color:var(--goldS)}
+.rr .v{text-align:right;font:700 20px 'Playfair Display',serif}
+.rr .v small{display:block;color:var(--mut);font:400 13px 'DM Sans'}
+.rr.no{color:var(--mut)}.rr.no .bw{background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 8px)}
+@media(max-width:600px){.rk{padding:4px 16px}.rr{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.rr .bw{grid-column:1/-1;order:3}}
+.lock{position:relative;margin-top:8px}
+.lock.on .blur{filter:blur(8px);user-select:none;pointer-events:none;max-height:900px;overflow:hidden}
+.pay{display:none;position:absolute;inset:0;align-items:flex-start;justify-content:center;padding:40px 16px}
+.lock.on .pay{display:flex}
+.pay>div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:2px;box-shadow:0 30px 60px -24px #0A1A3A88;padding:28px;max-width:440px;text-align:center}
+.pay h3{font:700 26px 'Playfair Display',serif;margin-bottom:12px}
+.pay ul{text-align:left;padding-left:20px;margin:0 0 20px;color:var(--mut)}
+.pay .pr{font:700 48px/1 'Playfair Display',serif;color:var(--navy);margin-bottom:16px}
+</style>
+<section id="res"><div class="w">
+  <div class="win"><div><small>Menor custo estimado para 2027</small><h2 id="rTitle"></h2><p id="rLead"></p></div><div class="eco" id="eco"></div></div>
+  <div class="lock on" id="lock">
+    <div class="blur" id="full"></div>
+    <div class="pay"><div>
+      <h3>Veja o diagnóstico completo</h3>
+      <ul><li>Custo de cada regime em reais, item por item</li><li>Crédito que seu cliente aproveita em cada opção</li><li>Alertas de impedimento e Fator R</li><li>O que fazer em cada data</li></ul>
+      <div class="pr">R$ 100</div>
+      <a class="btn" id="payBtn" href="#">Desbloquear agora →</a>
+      <p style="font-size:13px;color:var(--mut);margin:12px 0 0" id="payNote">Versão de demonstração: o botão libera o relatório sem cobrança.</p>
+    </div></div>
+  </div>
+</div></section>
+
+<style>
+.full h3{font:700 26px 'Playfair Display',serif;margin:44px 0 16px}
+.al{display:grid;gap:10px}
+.al p{margin:0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line)}
+.al p.r{border-left-color:var(--gold)}
+.ac{background:var(--card);border:1px solid var(--line);padding:4px 22px}
+.ac div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ac div:last-child{border-bottom:0}
+.ac b{font:700 18px 'Playfair Display',serif}.ac .r b{color:var(--goldS)}
+@media(max-width:600px){.ac div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.bx{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:2px;padding:20px 22px}
+.bx.best{border-top-color:var(--gold);box-shadow:0 14px 30px -24px #0A1A3A77}
+.bx h4{margin:0 0 10px;font:700 20px 'Playfair Display',serif}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td+td{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+tr.t td{font-weight:800;border-bottom:0;font-size:17px}
+.cr{font-size:14px;color:var(--mut);margin:8px 0 0}
+.prem{color:var(--mut);font-size:15px}
+.full .btn{color:var(--navy)}
+</style>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:30px}
+.cols h3{font-size:18px;margin:0 0 8px;border-top:3px solid var(--gold);padding-top:12px}
+.cols p,.cols li{color:var(--mut);font-size:15px;margin:0}
+.cols ul{padding-left:18px;margin:0}
+.law{margin-top:34px;font-size:14px;color:var(--mut);max-width:90ch}
+footer{background:var(--deep);color:#a9b8cc;border-top:4px solid var(--gold);font-size:14px;padding-block:36px 52px}
+footer .lg{color:#fff;margin-bottom:14px}
+footer .lg small{color:#8ea3c0}
+</style>
+<section class="sec alt" id="metodo"><div class="w">
+  <h2>Como o cálculo é feito</h2>
+  <div class="cols">
+    <div><h3>Consulta do CNPJ</h3><p>Usamos os dados abertos do CNPJ da Receita Federal (via BrasilAPI): razão social, CNAE principal, situação cadastral e opção pelo Simples Nacional e pelo MEI. Lucro Real ou Presumido só aparece quando já declarado na ECF, publicada pela Receita no ano seguinte. A opção pelo Simples híbrido não consta dos dados abertos, por isso pedimos que você confirme o regime.</p></div>
+    <div><h3>CBS e IBS em 2027</h3><p>Alíquota de referência da CBS de 10,5% (Resolução do Senado nº 61/2026), aplicada a 10,4% em 2027 porque o IBS é cobrado a 0,1% em teste. Reduções da LC 214/2025: 30% para profissões intelectuais regulamentadas com sócios habilitados, 60% para saúde e educação, regime específico para bares e restaurantes. O débito é abatido pelo crédito das compras de fornecedores do regime regular. Folha e pró-labore não geram crédito. Receita de exportação fica fora do débito (imunidade).</p></div>
+    <div><h3>Simples Nacional</h3><p>Tabelas dos Anexos I a V da LC 123/2006: alíquota efetiva = (receita × alíquota nominal − parcela a deduzir) ÷ receita. Fator R de 28% decide entre Anexo III e V. No Anexo IV, o INSS patronal é pago à parte. No Simples híbrido, a parcela de PIS/Cofins (hoje CBS) sai do DAS e a CBS passa a ser apurada com débito e crédito.</p></div>
+    <div><h3>Lucro Presumido</h3><p>Presunção de 8% (IRPJ) e 12% (CSLL) para comércio e indústria, 32% para serviços, 16% para transporte de passageiros. IRPJ de 15% mais 10% sobre a base acima de R$ 240 mil por ano; CSLL de 9%. Acima de R$ 5 milhões de receita, a LC 224/2025 acrescenta 10% aos percentuais de presunção sobre o excedente (há liminares no TRF-3 suspendendo a regra para empresas específicas).</p></div>
+    <div><h3>Lucro Real</h3><p>IRPJ e CSLL sobre o lucro informado por você. Em 2027, a CBS é a mesma no Presumido e no Real, então a escolha passa a depender só do IRPJ e da CSLL.</p></div>
+    <div><h3>O que fica igual em 2027</h3><p>ICMS e ISS continuam até 2028 e só começam a cair em 2029. O IPI fica zerado, exceto para produtos também fabricados na Zona Franca de Manaus. Encargos sobre a folha fora do Simples: 20% de INSS patronal, mais RAT (considerado 2%) e terceiros (5,8%).</p></div>
+    <div><h3>O que este diagnóstico não faz</h3><ul><li>Não substitui o contador: é uma estimativa a partir das suas respostas.</li><li>Não calcula ICMS-ST, benefícios estaduais, desoneração da folha, regimes específicos (combustíveis, financeiro, imóveis, cooperativas) nem o IR do sócio.</li><li>ICMS é aproximado em 18% sobre o valor agregado; ISS usa a alíquota que você informar.</li></ul></div>
+  </div>
+  <p class="law">Bases: EC 132/2023; LC 214/2025; Resolução do Senado nº 61/2026; LC 123/2006 e Resolução CGSN nº 194/2026 (prazos de opção e cancelamento para 2027); LC 224/2025; LC 238/2026 (MEI); Leis 9.249/1995 e 9.430/1996; Lei 15.270/2025 (dividendos). Regras conferidas em 14/12/2026.</p>
+</div></section>
+</main>
+<footer><div class="w"><div class="lg"><span>Regime Certo<small>Diagnóstico tributário 2027</small></span></div>Ferramenta de estimativa. O resultado depende das informações fornecidas e não constitui parecer jurídico ou contábil. Antes de optar, cancelar ou mudar de regime, confirme com o seu contador.</div></footer>
+
+<script>
+
+{
+const PAY_URL=''; // link de pagamento (Stripe, Mercado Pago, Kiwify…)
+const PAID_HASH='liberado-rc27'; // configure no provedor: depois do pagamento, voltar para <link do site>#liberado-rc27
+let PAID=false;
+const unlock=()=>{document.getElementById('lock').classList.remove('on');if(BEST)document.getElementById('rTitle').textContent=BEST};
+const CBS=0.104,IBS=0.001,IVA=CBS+IBS;
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const pct=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Atividades: anexo do Simples ('R' = Fator R entre III e V), presunção IRPJ/CSLL, redução IBS/CBS, imposto local
+const AT={
+ comercio:{n:'Comércio (revenda de mercadorias)',ax:'I',ir:.08,cs:.12,red:0,loc:'icms',mei:1},
+ industria:{n:'Indústria (fabricação)',ax:'II',ir:.08,cs:.12,red:0,loc:'icms',mei:1},
+ alimentacao:{n:'Bar, restaurante, lanchonete',ax:'I',ir:.08,cs:.12,red:.4,loc:'icms',mei:1,esp:'Bares e restaurantes têm regime específico de IBS/CBS na LC 214/2025; a redução foi aplicada de forma simplificada.'},
+ servico:{n:'Serviços em geral',s:'manutenção, beleza, agência, eventos, limpeza',ax:'III',ir:.32,cs:.32,red:0,loc:'iss',mei:1},
+ tech:{n:'Tecnologia, software, marketing digital',ax:'R',ir:.32,cs:.32,red:0,loc:'iss',mei:0},
+ prof:{n:'Profissão regulamentada',s:'advocacia, contabilidade, engenharia, arquitetura, economia…',ax:'R',ir:.32,cs:.32,red:.3,loc:'iss',mei:0},
+ saude:{n:'Saúde',s:'medicina, odontologia, fisioterapia, psicologia, clínicas',ax:'R',ir:.32,cs:.32,red:.6,loc:'iss',mei:0},
+ educacao:{n:'Educação',s:'escolas, cursos regulares, ensino',ax:'III',ir:.32,cs:.32,red:.6,loc:'iss',mei:0},
+ construcao:{n:'Construção civil, obras',ax:'IV',ir:.32,cs:.32,red:0,loc:'iss',mei:0,esp:'Construção com fornecimento de materiais pode usar presunção de 8%/12%, e operações com imóveis têm regime específico na LC 214/2025. Aqui usamos 32% (mais conservador).'},
+ carga:{n:'Transporte de cargas',ax:'III',ir:.08,cs:.12,red:0,loc:'icmsT',mei:1},
+ pass:{n:'Transporte de passageiros',ax:'III',ir:.16,cs:.12,red:0,loc:'icmsT',mei:0,esp:'Transporte público coletivo tem redução própria de IBS/CBS; não foi considerada.'}
+};
+// LC 123/2006 – alíquota nominal e parcela a deduzir por faixa
+const TB={I:[[.04,0],[.073,5940],[.095,13860],[.107,22500],[.143,87300],[.19,378000]],
+II:[[.045,0],[.078,5940],[.10,13860],[.112,22500],[.147,85500],[.30,720000]],
+III:[[.06,0],[.112,9360],[.135,17640],[.16,35640],[.21,125640],[.33,648000]],
+IV:[[.045,0],[.09,8100],[.102,12420],[.14,39780],[.22,183780],[.33,828000]],
+V:[[.155,0],[.18,4500],[.195,9900],[.205,17100],[.23,62100],[.305,540000]]};
+const FX=[180000,360000,720000,1800000,3600000,4800000];
+// Parcela aproximada de PIS+Cofins (futura CBS) dentro do DAS, faixas 1 a 5 (tabelas de repartição da LC 123)
+const SH={I:.155,II:.14,III:.16,IV:.215,V:.1715};
+
+const CNPJ_API='https://brasilapi.com.br/api/cnpj/v1/'; // dados abertos da Receita Federal
+const okCNPJ=c=>{if(!/^\d{14}$/.test(c)||/^(\d)\1{13}$/.test(c))return false;const dv=n=>{let w=n-7,t=0;for(let i=0;i<n;i++){t+=+c[i]*w--;if(w<2)w=9}const r=t%11;return r<2?0:11-r};return dv(12)===+c[12]&&dv(13)===+c[13]};
+const fmtCNPJ=d=>d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2').slice(0,18);
+const brD=d=>/^\d{4}-\d{2}-\d{2}/.test(d||'')?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):d;
+const fmtCnae=c=>{const t=String(c).padStart(7,'0');return t.slice(0,4)+'-'+t[4]+'/'+t.slice(5)};
+const cnaeAt=c=>{const d=+String(c).slice(0,2),f=+String(c).slice(0,4);
+ if(f===5611||f===5612||f===5620)return'alimentacao';if(d>=45&&d<=47)return'comercio';if(d>=10&&d<=33)return'industria';
+ if(f===4930)return'carga';if(f>=4911&&f<=4929)return'pass';if(d>=41&&d<=43)return'construcao';if(d===86||f===8650||f===8630)return'saude';
+ if(d===85)return'educacao';if(d===69||d===71||f===7020||f===7490)return'prof';if(d===62||d===63||d===73||d===58)return'tech';return'servico'};
+async function lookup(c){
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+ try{const r=await fetch(CNPJ_API+c,{signal:ctl.signal});if(r.status===404)return{err:'nf'};if(!r.ok)return{err:'off'};const j=await r.json();
+  const rt=Array.isArray(j.regime_tributario)?j.regime_tributario.filter(x=>x&&x.forma_de_tributacao).sort((a,b)=>(+b.ano||0)-(+a.ano||0))[0]:null;
+  let reg=null,fonte='';
+  if(j.opcao_pelo_mei===true){reg='mei';fonte='Optante pelo MEI'+(j.data_opcao_pelo_mei?' desde '+brD(j.data_opcao_pelo_mei):'')}
+  else if(j.opcao_pelo_simples===true){reg='simples';fonte='Optante pelo Simples Nacional'+(j.data_opcao_pelo_simples?' desde '+brD(j.data_opcao_pelo_simples):'')}
+  else if(rt){const f=String(rt.forma_de_tributacao).toUpperCase();reg=f.includes('REAL')?'real':f.includes('PRESUMIDO')?'presumido':null;fonte='Declarou '+rt.forma_de_tributacao.toLowerCase()+' na ECF de '+rt.ano}
+  else if(j.opcao_pelo_simples===false){fonte='Não optante pelo Simples Nacional'}
+  return{nome:j.razao_social||'',fant:j.nome_fantasia||'',cnae:j.cnae_fiscal,cnaeD:j.cnae_fiscal_descricao||'',sit:j.descricao_situacao_cadastral||'',uf:j.uf||'',mun:j.municipio||'',reg,fonte,at:j.cnae_fiscal?cnaeAt(j.cnae_fiscal):null}}
+ catch(_){return{err:'off'}}finally{clearTimeout(tm)}}
+const s={exp:0,b2b:50,compras:30,simpl:20,margem:15,iss:'5'};
+const Q=[
+ {id:'sit',t:'Sua empresa já existe?',o:[['existe','Já tenho CNPJ'],['nova','Vou abrir em 2027']]},
+ {id:'cnpj',t:'Qual é o CNPJ da empresa?',h:'Obrigatório. Consultamos os dados públicos da Receita Federal para identificar a atividade e o regime atual da empresa.',cnpj:1,show:()=>s.sit==='existe'},
+ {id:'reg',t:'Qual é o regime hoje?',h:()=>s.lk&&s.lk.fonte?`<b>Na Receita Federal:</b> ${esc(s.lk.fonte)}. Confirme abaixo. A opção pelo Simples híbrido não aparece nos dados públicos: se você optou em set/out de 2026, marque Simples híbrido.`:'Não encontramos o regime nos dados públicos. Se não souber, pergunte ao contador ou veja na guia que você paga.',show:()=>s.sit==='existe',o:[['mei','MEI','guia fixa mensal'],['simples','Simples Nacional','guia DAS'],['hibrido','Simples híbrido','optei em set/out de 2026 por pagar IBS/CBS fora do DAS'],['presumido','Lucro Presumido'],['real','Lucro Real'],['ns','Não sei']]},
+ {id:'at',t:'Qual é a atividade principal?',h:()=>s.lk&&s.lk.cnae?`<b>CNAE principal na Receita:</b> ${esc(fmtCnae(s.lk.cnae))} · ${esc(s.lk.cnaeD)}. Pré-selecionamos a categoria mais próxima; confirme.`:'',o:Object.entries(AT).map(([k,a])=>[k,a.n,a.s||''])},
+ {id:'hab',t:'Todos os sócios que prestam o serviço são habilitados no conselho da profissão?',h:'A redução de 30% de IBS/CBS exige isso (LC 214/2025).',show:()=>s.at==='prof',o:[['s','Sim'],['n','Não']]},
+ {id:'adv',t:'A profissão é advocacia?',h:'No Simples, advocacia fica no Anexo IV.',show:()=>s.at==='prof',o:[['s','Sim'],['n','Não']]},
+ {id:'rec',t:'Quanto a empresa vai faturar em 2027?',h:'Receita bruta anual estimada. Use o faturamento dos últimos 12 meses se não tiver projeção.',num:1},
+ {id:'fol',t:'Quanto custa a folha em 12 meses?',h:'Salários, pró-labore dos sócios e 13º. Pode ser zero.',num:1,zero:1},
+ {id:'func',t:'Quantos empregados registrados?',o:[['0','Nenhum'],['1','1'],['2','2'],['3','3 a 9'],['10','10 a 49'],['50','50 ou mais']]},
+ {id:'exp',t:'Quanto do faturamento vem de exportação?',h:'Exportações têm imunidade de CBS e IBS (EC 132/2023). Se não exporta, deixe em zero.',rng:[0,100,'%']},
+ {id:'compras',t:'Quanto das vendas vai para compras de empresas?',h:'Mercadorias, insumos, aluguel pago a empresa, energia, software, serviços de outras empresas. Não conta folha.',rng:[0,90,'%']},
+ {id:'simpl',t:'Dessas compras, quanto vem de fornecedores do Simples ou MEI?',h:'Esses fornecedores, se ficarem no DAS, passam pouco crédito. Consideramos zero para ser conservador.',rng:[0,100,'%'],show:()=>s.compras>0},
+ {id:'b2b',t:'Quanto do faturamento vem de clientes empresas?',h:'Empresas fora do Simples usam o crédito da CBS que você destacar. Pessoa física e consumidor final não.',rng:[0,100,'%']},
+ {id:'margem',t:'Qual é o lucro antes do imposto de renda?',h:'Em % do faturamento, depois de pagar fornecedores, folha e demais despesas. É o que decide Real contra Presumido.',rng:[-20,60,'%']},
+ {id:'iss',t:'Qual é a alíquota de ISS no seu município?',show:()=>AT[s.at]&&AT[s.at].loc==='iss',o:[['2','2%'],['3','3%'],['4','4%'],['5','5%'],['ns','Não sei','usaremos 5%, o teto legal']]},
+ {id:'imp',t:'Algum destes casos se aplica?',h:'Marque todos. Eles impedem o Simples ou obrigam o Lucro Real.',multi:1,o:[['pj','Um sócio é outra empresa (pessoa jurídica)'],['outra','Um sócio tem mais de 10% de outra empresa e a soma dos faturamentos passa de R$ 4,8 milhões'],['deb','Débito com Receita, estado ou município sem parcelamento'],['obr','Banco, factoring, securitizadora ou renda do exterior'],['nen','Nenhum']]},
+ {id:'div',t:'Algum sócio vai retirar mais de R$ 50 mil por mês em lucros?',h:'Desde 2026 há retenção de 10% sobre o excedente (Lei 15.270/2025).',o:[['s','Sim'],['n','Não']]}
+];
+let st=0,BEST='';const qbody=document.getElementById('qbody'),seg=document.getElementById('seg'),qn=document.getElementById('qn');
+const CH={rec:[[360000,'R$ 360 mil'],[1200000,'R$ 1,2 mi'],[4800000,'R$ 4,8 mi'],[10000000,'R$ 10 mi']],fol:[[0,'Zero'],[120000,'R$ 120 mil'],[360000,'R$ 360 mil'],[1000000,'R$ 1 mi']]};
+const prog=(i,n)=>{seg.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<i?'on':''}"></i>`).join('');qn.textContent=i>=n?'Concluído':`Pergunta ${i+1} de ${n}`};
+const vis=()=>Q.filter(q=>!q.show||q.show());
+
+function render(){
+ const L=vis();if(st>=L.length){finish();return}
+ const q=L[st];prog(st,L.length);
+ const qh=typeof q.h==='function'?q.h():q.h;let h=`<h2>${q.t}</h2>${qh?`<p class="qh">${qh}</p>`:''}`;
+ if(q.o){const sel=q.multi?(s[q.id]||[]):[s[q.id]];h+='<div class="opts">'+q.o.map(([v,l,sm])=>`<button class="opt${q.multi?' m':''}" data-v="${v}" aria-pressed="${sel.includes(v)}">${l}${sm?`<small>${sm}</small>`:''}</button>`).join('')+'</div>'}
+ else if(q.cnpj){h+=`<label class="num"><span>CNPJ</span><input id="ci" inputmode="numeric" autocomplete="off" maxlength="18" value="${s.cnpj?fmtCNPJ(s.cnpj):''}" placeholder="00.000.000/0000-00" aria-label="CNPJ"></label><p class="qh" id="cst" style="margin:10px 0 0"></p>`}
+ else if(q.num){h+=`<label class="num"><span>R$</span><input id="ni" inputmode="numeric" autocomplete="off" value="${s[q.id]!=null?s[q.id].toLocaleString('pt-BR'):''}" placeholder="0"></label>${CH[q.id]?'<div class="chips">'+CH[q.id].map(([v,l])=>`<button data-c="${v}">${l}</button>`).join('')+'</div>':''}`}
+ else{const[a,b,u]=q.rng;h+=`<div class="rv" id="rv">${s[q.id]}${u}</div><input class="rng" id="ri" type="range" min="${a}" max="${b}" step="1" value="${s[q.id]}" aria-label="${esc(q.t)}"><div class="rl"><span>${a}${u}</span><span>${b}${u}</span></div>`}
+ h+=`<p class="err" id="er"></p><div class="nav"><button class="btn" id="bk" ${st?'':'disabled'}>Voltar</button><button class="btn p" id="nx">${st===L.length-1?'Ver resultado':'Continuar'}</button></div>`;
+ qbody.innerHTML=h;
+ qbody.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+  if(q.multi){let a=s[q.id]||[];if(v==='nen')a=['nen'];else{a=a.filter(x=>x!=='nen');a=a.includes(v)?a.filter(x=>x!==v):[...a,v]}s[q.id]=a;qbody.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',a.includes(o.dataset.v)))}
+  else{s[q.id]=v;st++;render()}});
+ qbody.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{s[q.id]=+b.dataset.c;st++;render()});
+ const ni=document.getElementById('ni');if(ni){if(matchMedia('(min-width:900px)').matches)ni.focus();ni.oninput=()=>{const d=ni.value.replace(/\D/g,'');ni.value=d?(+d).toLocaleString('pt-BR'):''};ni.onkeydown=e=>{if(e.key==='Enter')next()}}
+ const ci=document.getElementById('ci');if(ci){ci.oninput=()=>{ci.value=fmtCNPJ(ci.value.replace(/\D/g,''))};ci.onkeydown=e=>{if(e.key==='Enter')next()}}
+ const ri=document.getElementById('ri');if(ri)ri.oninput=()=>{s[q.id]=+ri.value;document.getElementById('rv').textContent=ri.value+q.rng[2]};
+ document.getElementById('bk').onclick=()=>{if(st>0){st--;render()}};
+ document.getElementById('nx').onclick=next;
+ async function next(){const er=document.getElementById('er');
+  if(q.cnpj){const c=ci.value.replace(/\D/g,'');if(!okCNPJ(c)){er.textContent='CNPJ inválido. Confira os 14 dígitos.';return}
+   if(s.cnpj!==c||!s.lk){const nx=document.getElementById('nx'),cst=document.getElementById('cst');nx.disabled=true;cst.textContent='Consultando a Receita Federal…';
+    const lk=await lookup(c);nx.disabled=false;s.cnpj=c;
+    if(lk.err==='nf'){s.lk=null;er.textContent='CNPJ não encontrado na base da Receita. Confira o número.';cst.textContent='';return}
+    if(lk.err){s.lk={off:1};cst.textContent='';er.textContent='Não conseguimos consultar a Receita agora. Toque em Continuar para seguir e confirmar os dados nas próximas perguntas.';s.cnpj=c;return}
+    s.lk=lk;if(lk.reg)s.reg=lk.reg;if(lk.at)s.at=lk.at;
+    if(/BAIXADA|INAPTA|NULA/i.test(lk.sit)){er.textContent=`Atenção: a situação cadastral deste CNPJ é ${lk.sit}.`}
+    cst.innerHTML=`<b>${esc(lk.nome)}</b>${lk.uf?` · ${esc(lk.mun)}/${esc(lk.uf)}`:''}${lk.sit?` · situação ${esc(lk.sit.toLowerCase())}`:''}`;
+    setTimeout(()=>{st++;render()},900);return}
+   st++;render();return}
+  if(q.num){const v=+(ni.value.replace(/\D/g,'')||0);if(!q.zero&&v<=0){er.textContent='Informe um valor.';return}s[q.id]=v}
+  else if(q.o&&(q.multi?!(s[q.id]||[]).length:s[q.id]==null)){er.textContent='Escolha uma opção.';return}
+  st++;render()}
+}
+
+function simples(R,F,a,anexo){
+ const i=FX.findIndex(x=>R<=x);if(i<0)return null;
+ const[al,pd]=TB[anexo][i];let eff=R<=180000?al:(R*al-pd)/R;
+ let das=R*eff,loc=0,inss=anexo==='IV'?F*.22:0,obs=[];
+ if(R>3600000){das*=1-.335;loc=localTax(R,a);obs.push('Acima de R$ 3,6 milhões, ICMS/ISS saem do DAS (sublimite) e são pagos à parte; estimativa aproximada.')}
+ return{eff,das,loc,inss,sh:SH[anexo],anexo,obs};
+}
+function localTax(R,a){
+ if(a.loc==='iss')return R*((s.iss==='ns'?5:+s.iss)/100);
+ if(a.loc==='icms')return .18*R*Math.max(0,1-s.compras/100);
+ return .12*R; // transporte interestadual/intermunicipal
+}
+function iva(R,a){
+ const red=a.red===.3&&s.hab!=='s'?0:a.red;
+ const deb=R*(1-(s.exp||0)/100)*IVA*(1-red),cred=R*(s.compras/100)*(1-(s.simpl||0)/100)*IVA;
+ return{deb,cred,net:Math.max(0,deb-cred),red};
+}
+function irpj(base){return .15*base+.10*Math.max(0,base-240000)}
+
+function calc(){
+ const a=AT[s.at],R=s.rec,F=s.fol||0,imp=s.imp||[],fr=R?F/R:0;
+ let anexo=a.ax;if(s.at==='prof'&&s.adv==='s')anexo='IV';if(anexo==='R')anexo=fr>=.28?'III':'V';
+ const encFora=F*.278,loc=localTax(R,a),v=iva(R,a),out=[];
+ const blockS=imp.some(x=>['pj','outra','deb','obr'].includes(x));
+ // MEI
+ const meiOk=a.mei&&R<=110000&&+s.func<=2&&!blockS;
+ out.push({k:'mei',n:'MEI',ok:meiOk,why:meiOk?'':(R>110000?'Faturamento acima de R$ 110 mil (limite de 2027, LC 238/2026)':!a.mei?'Atividade não permitida no MEI':+s.func>2?'Mais de 2 empregados':'Impedimento marcado'),
+  tot:12*(87.05+(a.loc==='iss'?5:1)),lines:[['Guia mensal fixa (INSS 5% do salário mínimo + ICMS/ISS fixo)',12*(87.05+(a.loc==='iss'?5:1))]],nota:'Valor do salário mínimo de 2027 ainda é previsão; o MEI segue fora da apuração de IBS/CBS.'});
+ // Simples
+ const S=R<=4800000&&!blockS?simples(R,F,a,anexo):null;
+ if(S){
+  out.push({k:'simples',n:'Simples Nacional',sub:'Anexo '+anexo+' · '+pct(S.eff),ok:1,tot:S.das+S.loc+S.inss,
+   lines:[['DAS (inclui CBS no lugar de PIS/Cofins)',S.das],S.loc?['ICMS/ISS fora do DAS',S.loc]:null,S.inss?['INSS patronal (Anexo IV paga à parte)',S.inss]:null].filter(Boolean),
+   cred:S.sh*S.eff,obs:S.obs});
+  const dasH=S.das*(1-S.sh);
+  out.push({k:'hibrido',n:'Simples híbrido',sub:'IBS/CBS fora do DAS',ok:1,tot:dasH+S.loc+S.inss+v.net,
+   lines:[['DAS sem a parcela da CBS',dasH],['CBS + IBS a pagar (débito − crédito)',v.net],S.loc?['ICMS/ISS fora do DAS',S.loc]:null,S.inss?['INSS patronal',S.inss]:null].filter(Boolean),
+   cred:IVA*(1-v.red),obs:['Parcela da CBS no DAS estimada pelas tabelas de repartição (faixas 1 a 5).']});
+ }else out.push({k:'simples',n:'Simples Nacional',ok:0,why:R>4800000?'Faturamento acima de R$ 4,8 milhões':'Impedimento marcado'});
+ // Presumido
+ const preOk=R<=78000000&&!imp.includes('obr');
+ const ex=Math.max(0,R-5000000),bIR=a.ir*R+a.ir*.1*ex,bCS=a.cs*R+a.cs*.1*ex;
+ const pIR=irpj(bIR),pCS=.09*bCS;
+ out.push({k:'presumido',n:'Lucro Presumido',ok:preOk,why:preOk?'':(R>78000000?'Faturamento acima de R$ 78 milhões':'Atividade obrigada ao Lucro Real'),
+  tot:pIR+pCS+v.net+loc+encFora,lines:[['IRPJ (presunção '+pct(a.ir)+(ex?' + acréscimo LC 224':'')+')',pIR],['CSLL (presunção '+pct(a.cs)+')',pCS],['CBS + IBS a pagar (débito − crédito)',v.net],[a.loc==='iss'?'ISS':'ICMS (aprox.)',loc],['Encargos sobre a folha',encFora]],cred:IVA*(1-v.red),
+  obs:ex?['O acréscimo da LC 224/2025 sobre a receita acima de R$ 5 milhões está sendo questionado na Justiça (há liminares no TRF-3).']:[]});
+ // Real
+ const L=R*s.margem/100,rIR=L>0?irpj(L):0,rCS=L>0?.09*L:0;
+ out.push({k:'real',n:'Lucro Real',ok:1,tot:rIR+rCS+v.net+loc+encFora,lines:[['IRPJ sobre lucro de '+brl(L),rIR],['CSLL',rCS],['CBS + IBS a pagar (débito − crédito)',v.net],[a.loc==='iss'?'ISS':'ICMS (aprox.)',loc],['Encargos sobre a folha',encFora]],cred:IVA*(1-v.red),
+  obs:L<=0?['Com prejuízo, não há IRPJ/CSLL no Lucro Real, e o prejuízo pode ser compensado depois (limite de 30% ao ano).']:[]});
+ return{a,R,F,fr,anexo,v,out,blockS};
+}
+
+function finish(){
+ prog(1,1);
+ const r=calc(),ok=r.out.filter(o=>o.ok).sort((x,y)=>x.tot-y.tot),best=ok[0];
+ const regMap={mei:'mei',simples:'simples',hibrido:'hibrido',presumido:'presumido',real:'real'};
+ const cur=r.out.find(o=>o.k===regMap[s.reg]&&o.ok);
+ // Simples híbrido x puro: considera o crédito extra que o cliente PJ ganha
+ const sp=r.out.find(o=>o.k==='simples'&&o.ok),hb=r.out.find(o=>o.k==='hibrido');
+ let hyb=null;if(sp&&hb){const extra=hb.tot-sp.tot,gain=r.R*(s.b2b/100)*(hb.cred-sp.cred);hyb={extra,gain}}
+ const save=cur&&best&&cur.k!==best.k?cur.tot-best.tot:0;
+ document.getElementById('res').style.display='block';
+ BEST=best?best.n+(best.k==='simples'?' · '+best.sub.split(' · ')[0]:''):'Análise individual';
+ document.getElementById('rTitle').textContent=document.getElementById('lock').classList.contains('on')?(save>1000?'Existe um regime mais barato para você':cur?'Seu regime atual parece ser o melhor':'Encontramos o regime de menor custo'):BEST;
+ document.getElementById('eco').innerHTML=best?(save>1000?`<small>Você pode estar pagando a mais</small><b>${brl(save)}</b><small>por ano no regime atual</small>`:`<small>Custo estimado</small><b>${brl(best.tot)}</b><small>${pct(best.tot/r.R)} do faturamento em 2027</small>`):'';
+ document.getElementById('rLead').textContent=(s.lk&&s.lk.nome&&s.sit==='existe'?`${s.lk.nome} · CNPJ ${fmtCNPJ(s.cnpj)}. `:s.cnpj&&s.sit==='existe'?`CNPJ ${fmtCNPJ(s.cnpj)}. `:'')+(best?`Comparamos ${ok.length} regimes possíveis para um faturamento de ${brl(r.R)} em 2027. ${cur?(cur.k===best.k?'Seu regime atual já é o de menor custo estimado, mas há decisões com prazo.':'O menor custo estimado está em outro regime.'):'Veja abaixo o ranking.'}`:'');
+ const max=Math.max(...ok.map(o=>o.tot),1);
+ const rank0=r.out.slice().sort((x,y)=>(y.ok-x.ok)||(x.tot-y.tot)).map(o=>o.ok?`<div class="rr ${o===best?'best':''}"><b>${o.n}${o.sub?`<small>${o.sub}</small>`:''}</b><div class="bw"><i style="width:${Math.max(3,o.tot/max*100)}%"></i></div><span class="v">${brl(o.tot)}<small>${pct(o.tot/r.R)} da receita</small></span></div>`:`<div class="rr no"><b>${o.n}<small>${esc(o.why)}</small></b><div class="bw"></div><span class="v">indisponível</span></div>`).join('');
+ const rank=rank0;
+
+ const al=[];
+ if(s.reg==='hibrido'&&best&&best.k==='simples')al.push(['r','Você optou pelo Simples híbrido, mas o Simples tradicional sai mais barato no seu perfil. O cancelamento vai até 20/12/2026 no Portal do Simples Nacional e não pode ser desfeito.']);
+ if(hyb)al.push([hyb.gain>hyb.extra?'r':'',`Híbrido custa ${brl(Math.abs(hyb.extra))} ${hyb.extra>=0?'a mais':'a menos'} por ano. Em troca, seus clientes empresa passam a aproveitar cerca de ${brl(Math.max(0,hyb.gain))} a mais de crédito de CBS/IBS. ${hyb.gain>hyb.extra?'Quando o crédito extra do cliente supera o seu custo extra, dá para repassar parte no preço e continuar competitivo.':'Com poucos clientes empresa, o crédito extra não compensa.'}`]);
+ if(r.a.red===.3&&s.hab!=='s')al.push(['r','A redução de 30% de IBS/CBS para profissões regulamentadas exige que os sócios sejam habilitados. Sem isso, o cálculo usou a alíquota cheia.']);
+ if(r.a.esp)al.push(['',r.a.esp]);
+ if(['tech','prof','saude'].includes(s.at)&&r.anexo)al.push([r.fr<.28?'r':'',`Fator R de ${pct(r.fr)}: ${r.fr>=.28?'você fica no Anexo III, mais barato.':'abaixo de 28%, você cai no Anexo V. Aumentar o pró-labore pode levar ao Anexo III; vale simular com o contador.'}`]);
+ if((s.simpl||0)>40&&s.compras>0)al.push(['','Boa parte das suas compras vem de fornecedores do Simples. Se eles ficarem no DAS, você perde crédito. Vale pedir a eles que avaliem o híbrido em março de 2027 ou negociar preço.']);
+ if(r.blockS)al.push(['r','Um dos impedimentos marcados tira a empresa do Simples. Confirme com o contador antes de qualquer opção.']);
+ if(s.div==='s')al.push(['','Retiradas acima de R$ 50 mil por mês por sócio sofrem retenção de 10% (Lei 15.270/2025), e rendas acima de R$ 600 mil por ano podem ter imposto mínimo. Isso não entra no ranking, mas pesa na escolha do regime.']);
+ if(r.a.k==='industria'||s.at==='industria')al.push(['','O IPI fica zerado em 2027, exceto para produtos também fabricados na Zona Franca de Manaus.']);
+ r.out.forEach(o=>(o.obs||[]).forEach(t=>al.push(['',t])));
+
+ const ac=[];
+ if(s.reg==='hibrido')ac.push(['r','Até 20/12/2026',best&&best.k==='simples'?'Cancelar a opção pelo regime regular de IBS/CBS no Portal do Simples Nacional.':'Manter a opção pelo híbrido (não fazer nada) ou cancelar até esta data se mudar de ideia.']);
+ ac.push(['','Dezembro/2026','Levantar fornecedores que estarão no regime regular de IBS/CBS e revisar contratos longos para incluir cláusula de ajuste pelo novo tributo.']);
+ if(best&&(best.k==='presumido'||best.k==='real')&&!['simples','hibrido','mei'].includes(s.reg))ac.push(['r','1º pagamento de 2027',`Formalizar ${best.n} no primeiro pagamento do IRPJ de 2027. A escolha vale para o ano todo.`]);
+ if(best&&(best.k==='presumido'||best.k==='real')&&['simples','hibrido'].includes(s.reg))ac.push(['r','Agora','Pedir ao contador o prazo de exclusão do Simples por opção no novo calendário do CGSN. Sair do Simples costuma valer só a partir do ano seguinte.']);
+ if(best&&['simples','hibrido'].includes(best.k)&&!['simples','hibrido'].includes(s.reg)){
+  if(s.sit==='nova')ac.push(['r','Na abertura','Empresa nova pede o Simples logo após a inscrição municipal/estadual, dentro do prazo do CGSN. Na mesma hora, escolha se IBS/CBS ficam no DAS ou no regime regular.']);
+  else ac.push(['','Setembro/2027','O prazo de opção pelo Simples para 2027 terminou em 15/10/2026. Pelo novo calendário, a próxima opção (para 2028) é em setembro.']);}
+ if(sp&&hyb)ac.push(['','1 a 31/03/2027','Janela para entrar ou sair do Simples híbrido, com efeito a partir de 01/07/2027.']);
+ ac.push(['','2029','ICMS e ISS começam a cair e o IBS sobe. Refazer este diagnóstico ao fim de 2028.']);
+
+ const tbl='<div class="bk">'+ok.map(o=>`<div class="bx ${o===best?'best':''}"><h4>${o.n}${o.sub?' · '+o.sub:''}</h4><table><tbody>${o.lines.map(([l,x])=>`<tr><td>${esc(l)}</td><td>${brl(x)}</td></tr>`).join('')}<tr class="t"><td>Total</td><td>${brl(o.tot)}</td></tr></tbody></table>${o.cred!=null?`<p class="cr">Seu cliente empresa aproveita ${pct(o.cred)} da venda em crédito.</p>`:''}${o.nota?`<p class="cr">${o.nota}</p>`:''}</div>`).join('')+'</div>';
+
+ document.getElementById('res').style.display='block';
+ document.getElementById('full').innerHTML=`<div class="rk">${rank}</div>
+ <div class="full"><h3>Alertas para o seu caso</h3><div class="al">${al.map(([c,t])=>`<p class="${c}">${esc(t)}</p>`).join('')||'<p>Nenhum alerta específico.</p>'}</div>
+ <h3>O que fazer e quando</h3><div class="ac">${ac.map(([c,d,t])=>`<div class="${c}"><b>${d}</b><span>${esc(t)}</span></div>`).join('')}</div>
+ <h3>Custo de cada regime, item por item</h3>${tbl}
+ <h3>Premissas usadas</h3><p class="prem">${s.lk&&s.lk.fonte?'Regime na Receita Federal: '+esc(s.lk.fonte)+' · ':''}${s.lk&&s.lk.cnae?'CNAE '+esc(fmtCnae(s.lk.cnae))+' · ':''}Receita ${brl(r.R)} · exportação ${s.exp||0}% · folha ${brl(r.F)} · compras com crédito ${s.compras}% (${s.simpl||0}% de fornecedores do Simples, sem crédito) · clientes empresa ${s.b2b}% · lucro antes do IR ${s.margem}% · CBS 10,4% + IBS 0,1%${r.v.red?` com redução de ${pct(r.v.red)}`:''}. Valores anuais de 2027, sem IR do sócio, ICMS-ST, benefícios estaduais ou desoneração da folha.</p>
+ <p style="margin-top:20px"><button class="btn" id="redo">Refazer com outros números</button></p></div>`;
+ document.getElementById('redo').onclick=()=>{st=0;render();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})};
+ qbody.innerHTML=`<div class="done"><b>${best?brl(best.tot):''}</b><p class="qh">Custo do regime mais barato em 2027</p><div class="nav" style="justify-content:center"><a class="btn p" href="#res">Ver resultado</a><button class="btn" id="bk2">Revisar</button></div></div>`;
+ document.getElementById('bk2').onclick=()=>{st=vis().length-1;render()};
+ try{localStorage.setItem('rc_ans',JSON.stringify(s))}catch(_){}
+ if(PAID)unlock();
+ document.getElementById('res').scrollIntoView({behavior:'smooth'});
+}
+
+const pb=document.getElementById('payBtn');
+if(PAY_URL){pb.href=PAY_URL;pb.target='_blank';pb.rel='noopener';pb.onclick=()=>{try{localStorage.setItem('rc_ans',JSON.stringify(s))}catch(_){}};document.getElementById('payNote').textContent='Pagamento por Pix ou cartão. Depois de pagar, você volta para esta página com o relatório liberado.'}
+else pb.onclick=e=>{e.preventDefault();unlock()};
+if(location.hash==='#'+PAID_HASH){PAID=true;let sv=null;try{sv=JSON.parse(localStorage.getItem('rc_ans')||'null')}catch(_){}
+ document.querySelector('.qtop').insertAdjacentHTML('beforebegin','<p style="margin:0;padding:12px 24px;background:#FBF7EC;border-bottom:1px solid #E4DED0;font-weight:700;font-size:15px">Pagamento recebido. '+(sv&&sv.rec?'Seu relatório completo está liberado abaixo.':'Responda às perguntas para ver o relatório completo.')+'</p>');
+ if(sv&&sv.rec){Object.assign(s,sv);st=vis().length}}
+render();
+{const tm=document.getElementById('term');if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){tm.classList.add('go');io.disconnect()}},{threshold:.3});io.observe(tm)}else tm.classList.add('go')}
+const t=new Date(),d=Math.ceil((new Date(2026,11,20)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),cd=document.getElementById('cd');
+if(d>1)cd.textContent=`faltam ${d} dias`;else if(d===1)cd.textContent='é amanhã';else if(d===0)cd.textContent='é hoje';else cd.textContent='prazo encerrado';
+}
+</script>
+</body>
+</html>
