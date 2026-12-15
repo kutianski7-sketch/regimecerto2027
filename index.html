@@ -286,6 +286,20 @@ tr.t td{font-weight:800;border-bottom:0;font-size:17px}
 .prem{color:var(--mut);font-size:15px}
 .full .btn{color:var(--navy)}
 </style>
+<style>
+.share{margin-top:40px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:22px}
+.share h3{margin:0 0 14px!important}
+.srow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.srow input{flex:1 1 220px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:3px;font-size:16px}
+.share .ghost{color:var(--navy)}
+.pdfdoc{position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#0A1A3A;padding:24px;font-family:'DM Sans',sans-serif}
+.pdfdoc .ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #D8B978;padding-bottom:10px;margin-bottom:8px}
+.pdfdoc .ph b{font:700 24px 'Playfair Display',serif}.pdfdoc .ph span{font-size:13px;color:#4B5675}
+.pdfdoc .pid{font-weight:700;margin:6px 0 16px}
+.pdfdoc .win{grid-template-columns:1.3fr 1fr}
+.pdfdoc .bw i{animation:none}
+.pdfdoc .pdis{font-size:11px;color:#4B5675;border-top:1px solid #E4DED0;padding-top:10px;margin-top:24px}
+</style>
 
 <style>
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:30px}
@@ -316,6 +330,8 @@ footer .lg small{color:#8ea3c0}
 <script>
 
 {
+// Envio por e-mail via EmailJS (preencher com os dados da conta EmailJS)
+const EMAILJS={service:'',template:'',publicKey:''};
 const PAY_URL='https://pay.kiwify.com.br/uLJzQbO'; // checkout Kiwify
 const PAID_HASH='liberado-rc27'; // configure no provedor: depois do pagamento, voltar para <link do site>#liberado-rc27
 let PAID=false;
@@ -531,7 +547,12 @@ function finish(){
  <h3>O que fazer e quando</h3><div class="ac">${ac.map(([c,d,t])=>`<div class="${c}"><b>${d}</b><span>${esc(t)}</span></div>`).join('')}</div>
  <h3>Custo de cada regime, item por item</h3>${tbl}
  <h3>Premissas usadas</h3><p class="prem">${s.lk&&s.lk.fonte?'Regime na Receita Federal: '+esc(s.lk.fonte)+' · ':''}${s.lk&&s.lk.cnae?'CNAE '+esc(fmtCnae(s.lk.cnae))+' · ':''}Receita ${brl(r.R)} · exportação ${s.exp||0}% · folha ${brl(r.F)} · compras com crédito ${s.compras}% (${s.simpl||0}% de fornecedores do Simples, sem crédito) · clientes empresa ${s.b2b}% · lucro antes do IR ${s.margem}% · CBS 10,4% + IBS 0,1%${r.v.red?` com redução de ${pct(r.v.red)}`:''}. Valores anuais de 2027, sem IR do sócio, ICMS-ST, benefícios estaduais ou desoneração da folha.</p>
- <p style="margin-top:20px"><button class="btn" id="redo">Refazer com outros números</button></p></div>`;
+ <div class="share" id="share"><h3>Guarde o seu diagnóstico</h3>
+ <div class="srow"><button class="btn" id="pdfBtn">Baixar PDF</button><button class="btn ghost" id="redo">Refazer com outros números</button></div>
+ <form class="srow" id="mailForm" ${EMAILJS.service?'':'hidden'}><input type="email" id="mailTo" required placeholder="seu@email.com" aria-label="E-mail para receber o relatório"><button class="btn" id="mailBtn">Enviar por e-mail</button></form>
+ <p class="cr" id="shareMsg"></p></div></div>`;
+ document.getElementById('pdfBtn').onclick=()=>makePdf(r,best);
+ const mf=document.getElementById('mailForm');if(mf)mf.onsubmit=ev=>{ev.preventDefault();sendMail(r,best)};
  document.getElementById('redo').onclick=()=>{st=0;render();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})};
  qbody.innerHTML=`<div class="done"><b>${best?brl(best.tot):''}</b><p class="qh">Custo do regime mais barato em 2027</p><div class="nav" style="justify-content:center"><a class="btn p" href="#res">Ver resultado</a><button class="btn" id="bk2">Revisar</button></div></div>`;
  document.getElementById('bk2').onclick=()=>{st=vis().length-1;render()};
@@ -540,6 +561,38 @@ function finish(){
  document.getElementById('res').scrollIntoView({behavior:'smooth'});
 }
 
+function reportNode(r,best){
+ const d=new Date(),dt=d.toLocaleDateString('pt-BR');
+ const w=document.createElement('div');w.className='pdfdoc';
+ w.innerHTML=`<div class="ph"><b>Regime Certo 2027</b><span>Diagnóstico tributário · ${dt}</span></div>
+ <p class="pid">${s.lk&&s.lk.nome?esc(s.lk.nome)+' · ':''}${s.cnpj?'CNPJ '+fmtCNPJ(s.cnpj):'Empresa a abrir'}</p>`;
+ w.appendChild(document.querySelector('.win').cloneNode(true));
+ const f=document.getElementById('full').cloneNode(true);f.removeAttribute('id');f.querySelector('.share')?.remove();w.appendChild(f);
+ w.insertAdjacentHTML('beforeend','<p class="pdis">Estimativa feita com as informações fornecidas e as regras vigentes em 15/12/2026 (EC 132/2023, LC 214/2025, Resolução do Senado 61/2026, LC 123/2006). Não constitui parecer jurídico ou contábil. Confirme com o seu contador antes de optar, cancelar ou mudar de regime. regimecerto2027.com.br</p>');
+ return w}
+function loadPdfLib(){return window.html2pdf?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
+async function makePdf(r,best){
+ const msg=document.getElementById('shareMsg'),bt=document.getElementById('pdfBtn');bt.disabled=true;msg.textContent='Gerando PDF…';
+ try{await loadPdfLib();const node=reportNode(r,best);document.body.appendChild(node);
+  await html2pdf().set({margin:[10,10,12,10],filename:'diagnostico-regime-certo-2027.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.rr','.bx','.ac div','.al p']}}).from(node).save();
+  node.remove();msg.textContent='PDF baixado.'}
+ catch(_){msg.textContent='Não foi possível gerar o PDF neste navegador. Tente pelo computador ou use Imprimir > Salvar como PDF.'}
+ bt.disabled=false}
+function textReport(r,best){
+ const ok=r.out.filter(o=>o.ok).sort((a,b)=>a.tot-b.tot);
+ return `<h2>Diagnóstico Regime Certo 2027</h2><p>${s.lk&&s.lk.nome?esc(s.lk.nome)+' · ':''}${s.cnpj?'CNPJ '+fmtCNPJ(s.cnpj):''}</p>`+
+ `<p><b>Menor custo estimado:</b> ${best?esc(best.n)+' — '+brl(best.tot)+' por ano ('+pct(best.tot/r.R)+' do faturamento)':'análise individual'}</p>`+
+ '<table cellpadding="6" style="border-collapse:collapse">'+ok.map(o=>`<tr><td>${esc(o.n)}${o.sub?' · '+esc(o.sub):''}</td><td align="right"><b>${brl(o.tot)}</b></td></tr>`).join('')+'</table>'+
+ document.querySelector('#full .ac')?.outerHTML.replace(/class="[^"]*"/g,'')+
+ '<p style="font-size:12px;color:#555">Estimativa com base nas informações fornecidas. Não constitui parecer jurídico ou contábil.</p>'}
+async function sendMail(r,best){
+ const msg=document.getElementById('shareMsg'),to=document.getElementById('mailTo').value.trim(),bt=document.getElementById('mailBtn');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){msg.textContent='Confira o e-mail.';return}
+ bt.disabled=true;msg.textContent='Enviando…';
+ try{const res=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.publicKey,template_params:{to_email:to,empresa:(s.lk&&s.lk.nome)||'',cnpj:s.cnpj?fmtCNPJ(s.cnpj):'',melhor:best?best.n:'',relatorio:textReport(r,best)}})});
+  msg.textContent=res.ok?'Enviado para '+to+'. Confira também a caixa de spam.':'Não foi possível enviar agora. Baixe o PDF.'}
+ catch(_){msg.textContent='Não foi possível enviar agora. Baixe o PDF.'}
+ bt.disabled=false}
 const pb=document.getElementById('payBtn');
 if(PAY_URL){pb.href=PAY_URL;pb.target='_blank';pb.rel='noopener';pb.onclick=()=>{try{localStorage.setItem('rc_ans',JSON.stringify(s))}catch(_){}};document.getElementById('payNote').textContent='Pagamento por Pix ou cartão. Depois de pagar, você volta para esta página com o relatório liberado.'}
 else pb.onclick=e=>{e.preventDefault();unlock()};
