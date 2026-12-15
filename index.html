@@ -565,7 +565,7 @@ function finish(){
  <div class="share" id="share"><h3>Guarde o seu diagnóstico</h3>
  <div class="srow"><button class="btn" id="pdfBtn">Baixar PDF</button><button class="btn ghost" id="redo">Refazer com outros números</button></div>
  <p class="cr" id="shareMsg"></p></div></div>`;
- document.getElementById('pdfBtn').onclick=()=>makePdf(r,best);
+ document.getElementById('pdfBtn').onclick=()=>makePdf(r,best,ok,al,ac);
  document.getElementById('redo').onclick=()=>{st=0;render();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})};
  qbody.innerHTML=`<div class="done"><b>${best?brl(best.tot):''}</b><p class="qh">Custo do regime mais barato em 2027</p><div class="nav" style="justify-content:center"><a class="btn p" href="#res">Ver resultado</a><button class="btn" id="bk2">Revisar</button></div></div>`;
  document.getElementById('bk2').onclick=()=>{st=vis().length-1;render()};
@@ -574,22 +574,58 @@ function finish(){
  document.getElementById('res').scrollIntoView({behavior:'smooth'});
 }
 
-function reportNode(r,best){
- const d=new Date(),dt=d.toLocaleDateString('pt-BR');
- const w=document.createElement('div');w.className='pdfdoc';
- w.innerHTML=`<div class="ph"><b>Regime Certo 2027</b><span>Diagnóstico tributário · ${dt}</span></div>
- <p class="pid">${s.lk&&s.lk.nome?esc(s.lk.nome)+' · ':''}${s.cnpj?'CNPJ '+fmtCNPJ(s.cnpj):'Empresa a abrir'}</p>`;
- w.appendChild(document.querySelector('.win').cloneNode(true));
- const f=document.getElementById('full').cloneNode(true);f.removeAttribute('id');f.querySelector('.share')?.remove();w.appendChild(f);
- w.insertAdjacentHTML('beforeend','<p class="pdis">Estimativa feita com as informações fornecidas e as regras vigentes em 15/12/2026 (EC 132/2023, LC 214/2025, Resolução do Senado 61/2026, LC 123/2006). Ferramenta meramente consultiva: não constitui parecer jurídico ou contábil e não substitui a revisão e a aprovação de um contador ou advogado. Consulte-os antes de optar, cancelar ou mudar de regime. regimecerto2027.com.br</p>');
- return w}
-function loadPdfLib(){return window.html2pdf?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
-async function makePdf(r,best){
+function loadPdfLib(){return window.jspdf?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
+const pdfTxt=t=>String(t).replace(/[→←]/g,'-').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[^\x20-\xFF–—•]/g,'');
+async function makePdf(r,best,ok,al,ac){
  const msg=document.getElementById('shareMsg'),bt=document.getElementById('pdfBtn');bt.disabled=true;msg.textContent='Gerando PDF…';
- try{await loadPdfLib();const node=reportNode(r,best);document.body.appendChild(node);
-  await html2pdf().set({margin:[10,10,12,10],filename:'diagnostico-regime-certo-2027.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.rr','.bx','.ac div','.al p']}}).from(node).save();
-  node.remove();msg.textContent='PDF baixado.'}
- catch(_){msg.textContent='Não foi possível gerar o PDF neste navegador. Tente pelo computador ou use Imprimir > Salvar como PDF.'}
+ try{await loadPdfLib();
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),W=210,M=16,CW=W-2*M;let y=0;
+  const NAVY=[10,26,58],GOLD=[216,185,120],MUT=[75,86,117],LINE=[228,222,208];
+  const page=()=>{doc.addPage();y=18};
+  const need=h=>{if(y+h>282)page()};
+  const text=(t,size,opts={})=>{doc.setFont('helvetica',opts.bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...(opts.color||NAVY));const lines=doc.splitTextToSize(pdfTxt(t),opts.w||CW);const lh=size*0.42;need(lines.length*lh);doc.text(lines,opts.x||M,y+size*0.32);y+=lines.length*lh+(opts.after??2)};
+  const h2=t=>{y+=4;need(14);doc.setDrawColor(...GOLD);doc.setLineWidth(.8);doc.line(M,y,M+14,y);y+=4;text(t,13,{bold:true,after:3})};
+  // cabeçalho
+  doc.setFillColor(...NAVY);doc.rect(0,0,W,38,'F');doc.setFillColor(...GOLD);doc.rect(0,38,W,1.6,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('Regime Certo 2027',M,17);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...GOLD);doc.text(pdfTxt('Diagnóstico tributário · Calculadora da reforma tributária'),M,24);
+  doc.setTextColor(220,225,236);doc.text(pdfTxt('Emitido em '+new Date().toLocaleDateString('pt-BR')),M,31);
+  y=48;
+  text((s.lk&&s.lk.nome?s.lk.nome+' · ':'')+(s.cnpj&&s.sit==='existe'?'CNPJ '+fmtCNPJ(s.cnpj):'Empresa a abrir'),11,{bold:true,after:1});
+  text('Faturamento estimado em 2027: '+brl(r.R)+' · Folha: '+brl(r.F),10,{color:MUT,after:4});
+  // vencedor
+  need(30);doc.setFillColor(246,244,238);doc.rect(M,y,CW,26,'F');doc.setFillColor(...GOLD);doc.rect(M,y,2,26,'F');
+  const y0=y;y+=3;text('MENOR CUSTO ESTIMADO PARA 2027',8,{bold:true,color:[154,123,60],x:M+6,after:1});
+  text(best?best.n+(best.sub&&best.k==='simples'?' · '+best.sub.split(' · ')[0]:''):'Análise individual',16,{bold:true,x:M+6,after:1});
+  if(best)text(brl(best.tot)+' por ano · '+pct(best.tot/r.R)+' do faturamento',10,{color:MUT,x:M+6,after:0});
+  y=y0+30;
+  // ranking
+  h2('Comparação dos regimes');
+  const max=Math.max(...ok.map(o=>o.tot),1);
+  r.out.slice().sort((a,b)=>(b.ok-a.ok)||(a.tot-b.tot)).forEach(o=>{need(11);
+   doc.setFont('helvetica',o===best?'bold':'normal');doc.setFontSize(10);doc.setTextColor(...(o.ok?NAVY:MUT));doc.text(pdfTxt(o.n),M,y+4);
+   if(o.ok){const bw=(CW-95)*Math.max(.03,o.tot/max);doc.setFillColor(...(o===best?GOLD:NAVY));doc.rect(M+52,y+0.8,bw,4.2,'F');
+    doc.setFont('helvetica','bold');doc.text(brl(o.tot),M+CW,y+4,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MUT);doc.text(pct(o.tot/r.R)+' da receita',M+CW,y+8,{align:'right'})}
+   else{doc.setFontSize(8.5);doc.setTextColor(...MUT);doc.text(doc.splitTextToSize(pdfTxt('Indisponível: '+o.why),CW-60),M+52,y+4)}
+   y+=11;doc.setDrawColor(...LINE);doc.setLineWidth(.2);doc.line(M,y-1.5,M+CW,y-1.5)});
+  // alertas
+  if(al.length){h2('Alertas para o seu caso');al.forEach(([c,t])=>{text('• '+t,9.5,{after:2.5,color:c==='r'?NAVY:MUT,bold:false})})}
+  // ações
+  h2('O que fazer e quando');ac.forEach(([c,d,t])=>{need(10);const yy=y;text(d,9.5,{bold:true,w:38,after:0});const h1=y-yy;y=yy;text(t,9.5,{x:M+42,w:CW-42,after:0});y=Math.max(y,yy+h1)+3});
+  // detalhes
+  h2('Custo de cada regime, item por item');
+  ok.forEach(o=>{need(12);text(o.n+(o.sub?' · '+o.sub:''),10.5,{bold:true,after:1});
+   o.lines.forEach(([l,x])=>{need(6);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...MUT);const ls=doc.splitTextToSize(pdfTxt(l),CW-40);doc.text(ls,M+3,y+3);doc.setTextColor(...NAVY);doc.text(brl(x),M+CW,y+3,{align:'right'});y+=ls.length*3.9+1.2});
+   need(7);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text('Total',M+3,y+3.4);doc.text(brl(o.tot),M+CW,y+3.4,{align:'right'});y+=5.5;
+   if(o.cred!=null)text('Crédito de CBS/IBS que seu cliente empresa aproveita: '+pct(o.cred)+' da venda',8.5,{color:MUT,x:M+3,w:CW-3,after:3});else y+=2});
+  // premissas e aviso
+  h2('Premissas');
+  text('Compras com crédito '+s.compras+'% do faturamento ('+(s.simpl||0)+'% de fornecedores do Simples, sem crédito) · clientes empresa '+s.b2b+'% · exportação '+(s.exp||0)+'% · lucro antes do IR '+s.margem+'% · CBS 10,4% + IBS 0,1% em 2027. Valores anuais estimados, sem IR do sócio, ICMS-ST, benefícios estaduais ou desoneração da folha.',9,{color:MUT});
+  y+=3;need(26);doc.setDrawColor(...GOLD);doc.setLineWidth(.4);doc.rect(M,y,CW,24);y+=3;
+  text('Aviso: ferramenta meramente consultiva. Este diagnóstico é uma estimativa feita com as informações fornecidas e as regras vigentes em 15/12/2026 (EC 132/2023, LC 214/2025, Resolução do Senado 61/2026, LC 123/2006). Não constitui parecer jurídico ou contábil e não substitui a revisão e a aprovação de um contador ou advogado, que devem ser consultados antes de optar, cancelar ou alterar qualquer regime. regimecerto2027.com.br',8.5,{color:MUT,x:M+3,w:CW-6});
+  const n=doc.getNumberOfPages();for(let p=1;p<=n;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MUT);doc.text(pdfTxt('Regime Certo 2027 · página '+p+' de '+n),W/2,290,{align:'center'})}
+  doc.save('diagnostico-regime-certo-2027.pdf');msg.textContent='PDF baixado. Confira a pasta de downloads do seu aparelho.'}
+ catch(err){msg.textContent='Não foi possível gerar o PDF ('+(err&&err.message||'erro')+'). Tente de novo ou use Imprimir > Salvar como PDF.'}
  bt.disabled=false}
 const pb=document.getElementById('payBtn'),ac=document.getElementById('aceite');
 const accepted=()=>ac&&ac.checked;
