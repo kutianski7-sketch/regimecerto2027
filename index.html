@@ -543,7 +543,10 @@ function finish(){
 const pb=document.getElementById('payBtn');
 if(PAY_URL){pb.href=PAY_URL;pb.target='_blank';pb.rel='noopener';pb.onclick=()=>{try{localStorage.setItem('rc_ans',JSON.stringify(s))}catch(_){}};document.getElementById('payNote').textContent='Pagamento por Pix ou cartão. Depois de pagar, você volta para esta página com o relatório liberado.'}
 else pb.onclick=e=>{e.preventDefault();unlock()};
-if(location.hash==='#'+PAID_HASH){PAID=true;let sv=null;try{sv=JSON.parse(localStorage.getItem('rc_ans')||'null')}catch(_){}
+const paidNow=location.href.indexOf(PAID_HASH)>-1||/[?&]liberado=rc27/.test(location.search);
+let paidBefore=false;try{paidBefore=localStorage.getItem('rc_paid')==='1'}catch(_){}
+if(paidNow){try{localStorage.setItem('rc_paid','1')}catch(_){}}
+if(paidNow||paidBefore){PAID=true;let sv=null;try{sv=JSON.parse(localStorage.getItem('rc_ans')||'null')}catch(_){}
  document.querySelector('.qtop').insertAdjacentHTML('beforebegin','<p style="margin:0;padding:12px 24px;background:#FBF7EC;border-bottom:1px solid #E4DED0;font-weight:700;font-size:15px">Pagamento recebido. '+(sv&&sv.rec?'Seu relatório completo está liberado abaixo.':'Responda às perguntas para ver o relatório completo.')+'</p>');
  if(sv&&sv.rec){Object.assign(s,sv);st=vis().length}}
 render();
