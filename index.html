@@ -92,7 +92,7 @@ button,input{font:inherit;color:inherit}
 </style>
 <section class="hero" id="topo"><div class="w">
   <div>
-    <span class="badge">Reforma tributária · Transição 2027</span>
+    <span class="badge">Calculadora da reforma tributária · 2027</span>
     <h1>Descubra qual regime tributário custa menos para a sua empresa em 2027.</h1>
     <p class="sub">PIS e Cofins acabam em 1º de janeiro e entra a CBS, com crédito sobre compras. A conta entre Simples, Lucro Presumido e Lucro Real mudou. Informe o CNPJ, confirmamos os dados na Receita Federal e mostramos quanto cada regime custaria para o seu negócio.</p>
     <div class="ctas"><a class="btn" href="#quiz">Fazer diagnóstico →</a><a class="btn ghost" href="#prazos">Ver prazos</a></div>
@@ -248,6 +248,10 @@ main{counter-reset:sec}
 .pay>div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:2px;box-shadow:0 30px 60px -24px #0A1A3A88;padding:28px;max-width:440px;text-align:center}
 .pay h3{font:700 26px 'Playfair Display',serif;margin-bottom:12px}
 .pay ul{text-align:left;padding-left:20px;margin:0 0 20px;color:var(--mut)}
+.aceite{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13.5px;line-height:1.4;color:var(--mut);margin:0 0 16px;cursor:pointer}
+.aceite input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--navy)}
+.aceite a{color:var(--navy)}
+#payBtn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 .pay .pr{font:700 48px/1 'Playfair Display',serif;color:var(--navy);margin-bottom:16px}
 </style>
 <section id="res"><div class="w">
@@ -258,7 +262,8 @@ main{counter-reset:sec}
       <h3>Veja o diagnóstico completo</h3>
       <ul><li>Custo de cada regime em reais, item por item</li><li>Crédito que seu cliente aproveita em cada opção</li><li>Alertas de impedimento e Fator R</li><li>O que fazer em cada data</li></ul>
       <div class="pr">R$ 100</div>
-      <a class="btn" id="payBtn" href="#">Desbloquear agora →</a>
+      <label class="aceite"><input type="checkbox" id="aceite"> <span>Li e concordo com os <a href="#termos">Termos de uso</a>. Entendo que a calculadora e o diagnóstico são meramente consultivos, não substituem a revisão e a aprovação de um contador ou advogado, e que devo consultá-los antes de qualquer decisão.</span></label>
+      <a class="btn" id="payBtn" href="#" aria-disabled="true">Desbloquear agora →</a>
       <p style="font-size:13px;color:var(--mut);margin:12px 0 0" id="payNote">Versão de demonstração: o botão libera o relatório sem cobrança.</p>
     </div></div>
   </div>
@@ -325,13 +330,23 @@ footer .lg small{color:#8ea3c0}
   <p class="law">Bases: EC 132/2023; LC 214/2025; Resolução do Senado nº 61/2026; LC 123/2006 e Resolução CGSN nº 194/2026 (prazos de opção e cancelamento para 2027); LC 224/2025; LC 238/2026 (MEI); Leis 9.249/1995 e 9.430/1996; Lei 15.270/2025 (dividendos). Regras conferidas em 14/12/2026.</p>
 </div></section>
 </main>
-<footer><div class="w"><div class="lg"><span>Regime Certo<small>Diagnóstico tributário 2027</small></span></div>Ferramenta de estimativa. O resultado depende das informações fornecidas e não constitui parecer jurídico ou contábil. Antes de optar, cancelar ou mudar de regime, confirme com o seu contador.</div></footer>
+<section class="sec" id="termos"><div class="w" style="max-width:860px">
+  <h2>Termos de uso e aviso legal</h2>
+  <ol class="termos">
+    <li><b>Natureza da ferramenta.</b> A Calculadora da Reforma Tributária e o Diagnóstico Regime Certo 2027 são ferramentas meramente consultivas e informativas. Os valores apresentados são estimativas calculadas a partir das informações fornecidas pelo próprio usuário e das regras vigentes na data indicada no relatório.</li>
+    <li><b>Não substitui profissional habilitado.</b> O resultado não constitui parecer jurídico, contábil ou tributário e não substitui a análise, a revisão e a aprovação por um contador ou advogado. Antes de optar, cancelar ou alterar qualquer regime tributário, o usuário deve consultar um contador ou advogado de sua confiança.</li>
+    <li><b>Responsabilidade do usuário.</b> A veracidade e a completude dos dados informados são de responsabilidade exclusiva do usuário. Decisões tomadas com base no diagnóstico são de responsabilidade exclusiva do usuário e da empresa, e o Regime Certo 2027 não se responsabiliza por prejuízos, multas, autuações ou perdas decorrentes do uso das informações, na máxima extensão permitida pela lei.</li>
+    <li><b>Limitações.</b> O diagnóstico não considera, entre outros, benefícios fiscais estaduais e municipais, substituição tributária, regimes específicos, desoneração da folha, situação fiscal da empresa e tributação dos sócios. A legislação da reforma tributária ainda está em regulamentação e pode mudar.</li>
+    <li><b>Dados.</b> O CNPJ é usado apenas para consultar dados públicos da Receita Federal. As demais respostas ficam armazenadas apenas no navegador do usuário.</li>
+    <li><b>Aceite.</b> Ao marcar "Li e concordo" e prosseguir com o pagamento, o usuário declara ter lido e aceitado estes termos.</li>
+  </ol>
+</div></section>
+<style>.termos{padding-left:22px;margin:0}.termos li{margin:0 0 14px;color:var(--mut);font-size:15px}.termos b{color:var(--navy)}</style>
+<footer><div class="w"><div class="lg"><span>Regime Certo<small>Diagnóstico tributário 2027</small></span></div>Calculadora e diagnóstico meramente consultivos. O resultado depende das informações fornecidas, não constitui parecer jurídico ou contábil e não substitui a revisão e a aprovação de um contador ou advogado. <a href="#termos" style="color:#EBD5A3">Termos de uso</a>.</div></footer>
 
 <script>
 
 {
-// Envio por e-mail via EmailJS (preencher com os dados da conta EmailJS)
-const EMAILJS={service:'',template:'',publicKey:''};
 const PAY_URL='https://pay.kiwify.com.br/uLJzQbO'; // checkout Kiwify
 const PAID_HASH='liberado-rc27'; // configure no provedor: depois do pagamento, voltar para <link do site>#liberado-rc27
 let PAID=false;
@@ -549,10 +564,8 @@ function finish(){
  <h3>Premissas usadas</h3><p class="prem">${s.lk&&s.lk.fonte?'Regime na Receita Federal: '+esc(s.lk.fonte)+' · ':''}${s.lk&&s.lk.cnae?'CNAE '+esc(fmtCnae(s.lk.cnae))+' · ':''}Receita ${brl(r.R)} · exportação ${s.exp||0}% · folha ${brl(r.F)} · compras com crédito ${s.compras}% (${s.simpl||0}% de fornecedores do Simples, sem crédito) · clientes empresa ${s.b2b}% · lucro antes do IR ${s.margem}% · CBS 10,4% + IBS 0,1%${r.v.red?` com redução de ${pct(r.v.red)}`:''}. Valores anuais de 2027, sem IR do sócio, ICMS-ST, benefícios estaduais ou desoneração da folha.</p>
  <div class="share" id="share"><h3>Guarde o seu diagnóstico</h3>
  <div class="srow"><button class="btn" id="pdfBtn">Baixar PDF</button><button class="btn ghost" id="redo">Refazer com outros números</button></div>
- <form class="srow" id="mailForm" ${EMAILJS.service?'':'hidden'}><input type="email" id="mailTo" required placeholder="seu@email.com" aria-label="E-mail para receber o relatório"><button class="btn" id="mailBtn">Enviar por e-mail</button></form>
  <p class="cr" id="shareMsg"></p></div></div>`;
  document.getElementById('pdfBtn').onclick=()=>makePdf(r,best);
- const mf=document.getElementById('mailForm');if(mf)mf.onsubmit=ev=>{ev.preventDefault();sendMail(r,best)};
  document.getElementById('redo').onclick=()=>{st=0;render();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})};
  qbody.innerHTML=`<div class="done"><b>${best?brl(best.tot):''}</b><p class="qh">Custo do regime mais barato em 2027</p><div class="nav" style="justify-content:center"><a class="btn p" href="#res">Ver resultado</a><button class="btn" id="bk2">Revisar</button></div></div>`;
  document.getElementById('bk2').onclick=()=>{st=vis().length-1;render()};
@@ -568,7 +581,7 @@ function reportNode(r,best){
  <p class="pid">${s.lk&&s.lk.nome?esc(s.lk.nome)+' · ':''}${s.cnpj?'CNPJ '+fmtCNPJ(s.cnpj):'Empresa a abrir'}</p>`;
  w.appendChild(document.querySelector('.win').cloneNode(true));
  const f=document.getElementById('full').cloneNode(true);f.removeAttribute('id');f.querySelector('.share')?.remove();w.appendChild(f);
- w.insertAdjacentHTML('beforeend','<p class="pdis">Estimativa feita com as informações fornecidas e as regras vigentes em 15/12/2026 (EC 132/2023, LC 214/2025, Resolução do Senado 61/2026, LC 123/2006). Não constitui parecer jurídico ou contábil. Confirme com o seu contador antes de optar, cancelar ou mudar de regime. regimecerto2027.com.br</p>');
+ w.insertAdjacentHTML('beforeend','<p class="pdis">Estimativa feita com as informações fornecidas e as regras vigentes em 15/12/2026 (EC 132/2023, LC 214/2025, Resolução do Senado 61/2026, LC 123/2006). Ferramenta meramente consultiva: não constitui parecer jurídico ou contábil e não substitui a revisão e a aprovação de um contador ou advogado. Consulte-os antes de optar, cancelar ou mudar de regime. regimecerto2027.com.br</p>');
  return w}
 function loadPdfLib(){return window.html2pdf?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
 async function makePdf(r,best){
@@ -578,22 +591,10 @@ async function makePdf(r,best){
   node.remove();msg.textContent='PDF baixado.'}
  catch(_){msg.textContent='Não foi possível gerar o PDF neste navegador. Tente pelo computador ou use Imprimir > Salvar como PDF.'}
  bt.disabled=false}
-function textReport(r,best){
- const ok=r.out.filter(o=>o.ok).sort((a,b)=>a.tot-b.tot);
- return `<h2>Diagnóstico Regime Certo 2027</h2><p>${s.lk&&s.lk.nome?esc(s.lk.nome)+' · ':''}${s.cnpj?'CNPJ '+fmtCNPJ(s.cnpj):''}</p>`+
- `<p><b>Menor custo estimado:</b> ${best?esc(best.n)+' — '+brl(best.tot)+' por ano ('+pct(best.tot/r.R)+' do faturamento)':'análise individual'}</p>`+
- '<table cellpadding="6" style="border-collapse:collapse">'+ok.map(o=>`<tr><td>${esc(o.n)}${o.sub?' · '+esc(o.sub):''}</td><td align="right"><b>${brl(o.tot)}</b></td></tr>`).join('')+'</table>'+
- document.querySelector('#full .ac')?.outerHTML.replace(/class="[^"]*"/g,'')+
- '<p style="font-size:12px;color:#555">Estimativa com base nas informações fornecidas. Não constitui parecer jurídico ou contábil.</p>'}
-async function sendMail(r,best){
- const msg=document.getElementById('shareMsg'),to=document.getElementById('mailTo').value.trim(),bt=document.getElementById('mailBtn');
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){msg.textContent='Confira o e-mail.';return}
- bt.disabled=true;msg.textContent='Enviando…';
- try{const res=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EMAILJS.service,template_id:EMAILJS.template,user_id:EMAILJS.publicKey,template_params:{to_email:to,empresa:(s.lk&&s.lk.nome)||'',cnpj:s.cnpj?fmtCNPJ(s.cnpj):'',melhor:best?best.n:'',relatorio:textReport(r,best)}})});
-  msg.textContent=res.ok?'Enviado para '+to+'. Confira também a caixa de spam.':'Não foi possível enviar agora. Baixe o PDF.'}
- catch(_){msg.textContent='Não foi possível enviar agora. Baixe o PDF.'}
- bt.disabled=false}
-const pb=document.getElementById('payBtn');
+const pb=document.getElementById('payBtn'),ac=document.getElementById('aceite');
+const accepted=()=>ac&&ac.checked;
+ac.onchange=()=>{pb.setAttribute('aria-disabled',accepted()?'false':'true');if(accepted()){try{localStorage.setItem('rc_aceite',new Date().toISOString())}catch(_){}}};
+pb.addEventListener('click',ev=>{if(!accepted()){ev.preventDefault();ev.stopImmediatePropagation();document.getElementById('payNote').textContent='Marque "Li e concordo" para continuar.';ac.focus()}},true);
 if(PAY_URL){pb.href=PAY_URL;pb.target='_blank';pb.rel='noopener';pb.onclick=()=>{try{localStorage.setItem('rc_ans',JSON.stringify(s))}catch(_){}};document.getElementById('payNote').textContent='Pagamento por Pix ou cartão. Depois de pagar, você volta para esta página com o relatório liberado.'}
 else pb.onclick=e=>{e.preventDefault();unlock()};
 const paidNow=location.href.indexOf(PAID_HASH)>-1||/[?&]liberado=rc27/.test(location.search);
