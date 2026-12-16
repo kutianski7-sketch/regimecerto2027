@@ -297,6 +297,11 @@ tr.t td{font-weight:800;border-bottom:0;font-size:17px}
 .srow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
 .srow input{flex:1 1 220px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:3px;font-size:16px}
 .share .ghost{color:var(--navy)}
+.share a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.share .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.inapp{background:#FBF7EC;border:1px solid #E4DED0;padding:14px;margin:0 0 14px;font-size:15px;line-height:1.45}
+.inapp b{display:block;margin-bottom:4px}
+@media print{body *{visibility:hidden!important}#res,#res *{visibility:visible!important}#res{position:absolute;left:0;top:0;width:100%}.share,.lock .pay,#lock>:not(#full){display:none!important}.blur{filter:none!important}}
 .pdfdoc{position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#0A1A3A;padding:24px;font-family:'DM Sans',sans-serif}
 .pdfdoc .ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #D8B978;padding-bottom:10px;margin-bottom:8px}
 .pdfdoc .ph b{font:700 24px 'Playfair Display',serif}.pdfdoc .ph span{font-size:13px;color:#4B5675}
@@ -350,7 +355,7 @@ footer .lg small{color:#8ea3c0}
 const PAY_URL='https://pay.kiwify.com.br/uLJzQbO'; // checkout Kiwify
 const PAID_HASH='liberado-rc27'; // configure no provedor: depois do pagamento, voltar para <link do site>#liberado-rc27
 let PAID=false;
-const unlock=()=>{document.getElementById('lock').classList.remove('on');if(BEST)document.getElementById('rTitle').textContent=BEST};
+const unlock=()=>{document.getElementById('lock').classList.remove('on');if(BEST)document.getElementById('rTitle').textContent=BEST;if(typeof preparePdf==='function'&&PDFARGS&&!PDFBLOB)preparePdf()};
 const CBS=0.104,IBS=0.001,IVA=CBS+IBS;
 const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
 const pct=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
@@ -563,22 +568,56 @@ function finish(){
  <h3>Custo de cada regime, item por item</h3>${tbl}
  <h3>Premissas usadas</h3><p class="prem">${s.lk&&s.lk.fonte?'Regime na Receita Federal: '+esc(s.lk.fonte)+' · ':''}${s.lk&&s.lk.cnae?'CNAE '+esc(fmtCnae(s.lk.cnae))+' · ':''}Receita ${brl(r.R)} · exportação ${s.exp||0}% · folha ${brl(r.F)} · compras com crédito ${s.compras}% (${s.simpl||0}% de fornecedores do Simples, sem crédito) · clientes empresa ${s.b2b}% · lucro antes do IR ${s.margem}% · CBS 10,4% + IBS 0,1%${r.v.red?` com redução de ${pct(r.v.red)}`:''}. Valores anuais de 2027, sem IR do sócio, ICMS-ST, benefícios estaduais ou desoneração da folha.</p>
  <div class="share" id="share"><h3>Guarde o seu diagnóstico</h3>
- <div class="srow"><button class="btn" id="pdfBtn">Baixar PDF</button><button class="btn ghost" id="redo">Refazer com outros números</button></div>
+ ${inApp()?`<div class="inapp"><b>Você está no navegador do Instagram/Facebook.</b>Ele às vezes bloqueia downloads. Se o PDF não baixar, toque em <b style="display:inline">⋯</b> no canto da tela e escolha <b style="display:inline">Abrir no navegador</b>: o relatório abre lá já liberado. <button class="btn ghost" id="cpLink" style="margin-top:10px">Copiar link do relatório</button></div>`:''}
+ <div class="srow"><a class="btn" id="pdfBtn" href="#" aria-disabled="true">Preparando PDF…</a><button class="btn ghost" id="pdfShare" hidden>Salvar ou enviar PDF</button><a class="btn ghost" id="pdfOpen" href="#" target="_blank" rel="noopener" hidden>Abrir PDF</a></div>
+ <div class="srow"><button class="btn ghost" id="pdfPrint">Imprimir / salvar como PDF</button><button class="btn ghost" id="redo">Refazer com outros números</button></div>
  <p class="cr" id="shareMsg"></p></div></div>`;
- document.getElementById('pdfBtn').onclick=()=>makePdf(r,best,ok,al,ac);
+ PDFARGS=[r,best,ok,al,ac];PDFBLOB=null;
+ setupPdfUi();
+ if(PAID)preparePdf();
  document.getElementById('redo').onclick=()=>{st=0;render();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})};
  qbody.innerHTML=`<div class="done"><b>${best?brl(best.tot):''}</b><p class="qh">Custo do regime mais barato em 2027</p><div class="nav" style="justify-content:center"><a class="btn p" href="#res">Ver resultado</a><button class="btn" id="bk2">Revisar</button></div></div>`;
  document.getElementById('bk2').onclick=()=>{st=vis().length-1;render()};
  try{localStorage.setItem('rc_ans',JSON.stringify(s))}catch(_){}
- if(PAID)unlock();
+ if(PAID){unlock();keepLink()}
  document.getElementById('res').scrollIntoView({behavior:'smooth'});
 }
 
-function loadPdfLib(){return window.jspdf?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
+const PDFNAME='diagnostico-regime-certo-2027.pdf';let PDFARGS=null,PDFBLOB=null,PDFURL='',PDFBUSY=null;
+const inApp=()=>/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent||'');
+function loadScript(src){return new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
+function loadPdfLib(){if(window.jspdf)return Promise.resolve();return loadScript('/js/jspdf.umd.min.js').catch(()=>loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')).then(()=>{if(!window.jspdf)throw new Error('biblioteca de PDF não carregou')})}
+function enc(o){try{return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(_){return ''}}
+function dec(t){try{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return JSON.parse(decodeURIComponent(escape(atob(t))))}catch(_){return null}}
+function reportLink(){const keep={};for(const k in s){if(k!=='lk')keep[k]=s[k]}if(s.lk)keep.lk={nome:s.lk.nome,cnae:s.lk.cnae,fonte:s.lk.fonte};return location.origin+'/?liberado=rc27&r='+enc(keep)}
+function keepLink(){try{history.replaceState(null,'',reportLink().replace(location.origin,''))}catch(_){}}
+function pdfMsg(t){const m=document.getElementById('shareMsg');if(m)m.textContent=t}
+function setupPdfUi(){
+ const dl=document.getElementById('pdfBtn'),sh=document.getElementById('pdfShare'),op=document.getElementById('pdfOpen'),pr=document.getElementById('pdfPrint'),cp=document.getElementById('cpLink');
+ dl.addEventListener('click',ev=>{if(!PDFBLOB){ev.preventDefault();preparePdf(true);return}
+  if(window.navigator&&navigator.msSaveOrOpenBlob){ev.preventDefault();navigator.msSaveOrOpenBlob(PDFBLOB,PDFNAME);return}
+  pdfMsg(inApp()?'Se nada acontecer, use "Abrir PDF" ou abra a página no navegador (⋯ > Abrir no navegador).':'PDF baixado. Confira a pasta de downloads (ou a notificação de download) do seu aparelho.')});
+ sh.onclick=async()=>{if(!PDFBLOB){await preparePdf();if(!PDFBLOB)return}
+  try{await navigator.share({files:[new File([PDFBLOB],PDFNAME,{type:'application/pdf'})],title:'Diagnóstico Regime Certo 2027'})}catch(e){if(e&&e.name!=='AbortError')pdfMsg('Não deu para compartilhar daqui. Use "Baixar PDF" ou "Abrir PDF".')}};
+ pr.onclick=()=>{unlock();window.print()};
+ if(cp)cp.onclick=async()=>{const u=reportLink();try{await navigator.clipboard.writeText(u);pdfMsg('Link copiado. Cole no Safari ou no Chrome para baixar o PDF.')}catch(_){prompt('Copie este link e abra no navegador:',u)}};
+}
+function preparePdf(clicked){
+ if(PDFBUSY)return PDFBUSY;
+ const dl=document.getElementById('pdfBtn');if(!dl||!PDFARGS)return Promise.resolve();
+ dl.setAttribute('aria-disabled','true');dl.textContent='Preparando PDF…';
+ PDFBUSY=loadPdfLib().then(()=>{
+  const doc=buildPdf(...PDFARGS);PDFBLOB=doc.output('blob');
+  if(PDFURL)URL.revokeObjectURL(PDFURL);PDFURL=URL.createObjectURL(PDFBLOB);
+  dl.href=PDFURL;dl.setAttribute('download',PDFNAME);dl.removeAttribute('aria-disabled');dl.textContent='Baixar PDF';
+  const op=document.getElementById('pdfOpen');op.href=PDFURL;op.hidden=false;
+  try{const f=new File([PDFBLOB],PDFNAME,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]}))document.getElementById('pdfShare').hidden=false}catch(_){}
+  if(clicked)pdfMsg('PDF pronto. Toque em "Baixar PDF" de novo.');
+ }).catch(err=>{dl.textContent='Tentar gerar o PDF de novo';dl.removeAttribute('aria-disabled');
+  pdfMsg('Não foi possível gerar o PDF ('+(err&&err.message||'erro')+'). Use "Imprimir / salvar como PDF" logo abaixo.')}).finally(()=>{PDFBUSY=null});
+ return PDFBUSY}
 const pdfTxt=t=>String(t).replace(/[→←]/g,'-').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[^\x20-\xFF–—•]/g,'');
-async function makePdf(r,best,ok,al,ac){
- const msg=document.getElementById('shareMsg'),bt=document.getElementById('pdfBtn');bt.disabled=true;msg.textContent='Gerando PDF…';
- try{await loadPdfLib();
+function buildPdf(r,best,ok,al,ac){
   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),W=210,M=16,CW=W-2*M;let y=0;
   const NAVY=[10,26,58],GOLD=[216,185,120],MUT=[75,86,117],LINE=[228,222,208];
   const page=()=>{doc.addPage();y=18};
@@ -624,9 +663,7 @@ async function makePdf(r,best,ok,al,ac){
   y+=3;need(26);doc.setDrawColor(...GOLD);doc.setLineWidth(.4);doc.rect(M,y,CW,24);y+=3;
   text('Aviso: ferramenta meramente consultiva. Este diagnóstico é uma estimativa feita com as informações fornecidas e as regras vigentes em 15/12/2026 (EC 132/2023, LC 214/2025, Resolução do Senado 61/2026, LC 123/2006). Não constitui parecer jurídico ou contábil e não substitui a revisão e a aprovação de um contador ou advogado, que devem ser consultados antes de optar, cancelar ou alterar qualquer regime. regimecerto2027.com.br',8.5,{color:MUT,x:M+3,w:CW-6});
   const n=doc.getNumberOfPages();for(let p=1;p<=n;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MUT);doc.text(pdfTxt('Regime Certo 2027 · página '+p+' de '+n),W/2,290,{align:'center'})}
-  doc.save('diagnostico-regime-certo-2027.pdf');msg.textContent='PDF baixado. Confira a pasta de downloads do seu aparelho.'}
- catch(err){msg.textContent='Não foi possível gerar o PDF ('+(err&&err.message||'erro')+'). Tente de novo ou use Imprimir > Salvar como PDF.'}
- bt.disabled=false}
+  return doc}
 const pb=document.getElementById('payBtn'),ac=document.getElementById('aceite');
 const accepted=()=>ac&&ac.checked;
 ac.onchange=()=>{pb.setAttribute('aria-disabled',accepted()?'false':'true');if(accepted()){try{localStorage.setItem('rc_aceite',new Date().toISOString())}catch(_){}}};
@@ -636,7 +673,9 @@ else pb.onclick=e=>{e.preventDefault();unlock()};
 const paidNow=location.href.indexOf(PAID_HASH)>-1||/[?&]liberado=rc27/.test(location.search);
 let paidBefore=false;try{paidBefore=localStorage.getItem('rc_paid')==='1'}catch(_){}
 if(paidNow){try{localStorage.setItem('rc_paid','1')}catch(_){}}
-if(paidNow||paidBefore){PAID=true;let sv=null;try{sv=JSON.parse(localStorage.getItem('rc_ans')||'null')}catch(_){}
+const rq=new URLSearchParams(location.search).get('r');const fromLink=rq?dec(rq):null;
+if(fromLink&&fromLink.rec){try{localStorage.setItem('rc_ans',JSON.stringify(fromLink))}catch(_){}}
+if(paidNow||paidBefore){PAID=true;let sv=fromLink&&fromLink.rec?fromLink:null;if(!sv){try{sv=JSON.parse(localStorage.getItem('rc_ans')||'null')}catch(_){}}
  document.querySelector('.qtop').insertAdjacentHTML('beforebegin','<p style="margin:0;padding:12px 24px;background:#FBF7EC;border-bottom:1px solid #E4DED0;font-weight:700;font-size:15px">Pagamento recebido. '+(sv&&sv.rec?'Seu relatório completo está liberado abaixo.':'Responda às perguntas para ver o relatório completo.')+'</p>');
  if(sv&&sv.rec){Object.assign(s,sv);st=vis().length}}
 render();
