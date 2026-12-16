@@ -264,7 +264,7 @@ main{counter-reset:sec}
       <div class="pr">R$ 47</div>
       <label class="aceite"><input type="checkbox" id="aceite"> <span>Li e concordo com os <a href="#termos">Termos de uso</a>. Entendo que a calculadora e o diagnóstico são meramente consultivos, não substituem a revisão e a aprovação de um contador ou advogado, e que devo consultá-los antes de qualquer decisão.</span></label>
       <a class="btn" id="payBtn" href="#" aria-disabled="true">Desbloquear agora →</a>
-      <p style="font-size:13px;color:var(--mut);margin:12px 0 0" id="payNote">Versão de demonstração: o botão libera o relatório sem cobrança.</p>
+      <p style="font-size:13px;color:var(--mut);margin:12px 0 0" id="payNote">Pagamento por Pix ou cartão. Depois de pagar, você volta para esta página com o relatório liberado.</p>
     </div></div>
   </div>
 </div></section>
@@ -669,7 +669,7 @@ const accepted=()=>ac&&ac.checked;
 ac.onchange=()=>{pb.setAttribute('aria-disabled',accepted()?'false':'true');if(accepted()){try{localStorage.setItem('rc_aceite',new Date().toISOString())}catch(_){}}};
 pb.addEventListener('click',ev=>{if(!accepted()){ev.preventDefault();ev.stopImmediatePropagation();document.getElementById('payNote').textContent='Marque "Li e concordo" para continuar.';ac.focus()}},true);
 if(PAY_URL){pb.href=PAY_URL;pb.target='_blank';pb.rel='noopener';pb.onclick=()=>{try{localStorage.setItem('rc_ans',JSON.stringify(s))}catch(_){}};document.getElementById('payNote').textContent='Pagamento por Pix ou cartão. Depois de pagar, você volta para esta página com o relatório liberado.'}
-else pb.onclick=e=>{e.preventDefault();unlock()};
+else pb.onclick=e=>{e.preventDefault();document.getElementById('payNote').textContent='Pagamento indisponível no momento. Tente novamente em alguns minutos.'};
 const paidNow=location.href.indexOf(PAID_HASH)>-1||/[?&]liberado=rc27/.test(location.search);
 let paidBefore=false;try{paidBefore=localStorage.getItem('rc_paid')==='1'}catch(_){}
 if(paidNow){try{localStorage.setItem('rc_paid','1')}catch(_){}}
